@@ -26,7 +26,7 @@ The classes `cDMatrix` and `rDMatrix` were designed to hold genotype data (integ
 - `getG(x,...)` comutes a genomic relationship matrix (xx') with different possibilities for centering and scaling. <br>
 
 
-**Methods Implemented for** `rDMatrix` **and** `cDMatrix` <br>
+**Methods Implemented for** `genData` <br>
 
   - `setGenData()` can be used to create a `genData` (including the `rDMatrix` or `cDMatrix`) from an ASCII file containing the genotypes (individuals in rows, markers in columns, e.g., see raw format in [plink](http://pngu.mgh.harvard.edu/~purcell/plink/dataman.shtml)).
   - `GWAS.lm()` uses a `genData` object to conduct single marker association tests using the `lm()` function of R.
