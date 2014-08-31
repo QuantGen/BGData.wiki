@@ -52,10 +52,8 @@ The classes `cDMatrix` and `rDMatrix` were designed to hold genotype data (integ
  DATA@pheno
 ```
 
-**Example 1: basic methods**	
+**Example 2: basic methods**	
 ```R
-## Example 2: basic methods 
-
   # some are already implemented
   dim(DATA@geno)
   nrow(DATA@geno)
@@ -66,5 +64,12 @@ The classes `cDMatrix` and `rDMatrix` were designed to hold genotype data (integ
   #others not yet...
   colSums(DATA@geno)
 ```
+
+**Example 2: G-Matrix**	
+```R
+  # some are already implemented
+  G=getG((DATA@geno)
+```
+
 
 
