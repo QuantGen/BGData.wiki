@@ -1,4 +1,4 @@
-# **Memory Mapped Matrices and Gen-Data for the R-Environment**
+# **Memory Mapped Matrices and Data-Structures for Genomic Data for the R-Environment**
 
 **Description**<br>
 Genetic data can be very large; in many applications holding genetic data in RAM is not feasible. A memory mapped array is an array (e.g., a matrix) whose data is stored, usually in binary form, in the HD. The R-package ff implements memory mapped arrays that behave, form many important methods, as regular matrices. Importantly the package offers a very efficient indexing methods, this allows accessing cells of the arrays almost at the same speed as accessing those sells in a regular matrix object (hold on RAM).
