@@ -65,9 +65,8 @@ The classes `cDMatrix` and `rDMatrix` were designed to hold genotype data (integ
   colSums(DATA@geno)
 ```
 
-**Example 2: G-Matrix**	
+**Example 3: G-Matrix**	
 ```R
-  # some are already implemented
   G=getG((DATA@geno)
 ```
 
