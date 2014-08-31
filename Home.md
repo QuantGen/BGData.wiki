@@ -27,28 +27,10 @@ The classes `cDMatrix` and `rDMatrix` were designed to hold genotype data (integ
 
 
 **Methods Implemented for** `rDMatrix` **and** `cDMatrix` <br>
+
   - `setGenData()` can be used to create a `genData` (including the `rDMatrix` or `cDMatrix`) from an ASCII file containing the genotypes (individuals in rows, markers in columns, e.g., see raw format in [plink](http://pngu.mgh.harvard.edu/~purcell/plink/dataman.shtml)).
   - `GWAS.lm()` uses a `genData` object to conduct single marker association tests using the `lm()` function of R.
 
 
 **Examples**
 	
- `	
-    if(is.null(nChunks)){
-		if(distributed.by=='columns'){
-			chunkSize<-min(p,floor(.Machine$integer.max/n/1.2))
-			nChunks<-ceiling(p/chunkSize)
-		}else{
-			chunkSize<-min(n,floor(.Machine$integer.max/p/1.2))
-			nChunks<-ceiling(n/chunkSize)		
-		}
-
-	}else{
-		if(distributed.by=='columns'){
-			chunkSize<-ceiling(p/nChunks)
-			if(chunkSize*n >= .Machine$integer.max/1.2){ stop(' More chunks are needed')}
-		}else{
-			chunkSize<-ceiling(n/nChunks)
-			if(chunkSize*p >=  .Machine$integer.max/1.2){ stop(' More chunks are needed')}
-		}
-	}`
