@@ -1,17 +1,18 @@
-# **Memory Mapped Matrices and Data-Structures for Genomic Data for the R-Environment**
+##Memory Mapped Matrices and Data-Structures for Genomic Data for the R-Environment
 
-**Description**. Genetic data can be very large and often holding data in RAM is not feasible. In a [Memory Mapped File](http://en.wikipedia.org/wiki/Memory-mapped_file) the actual data is stored in the HD. The [ff R package](http://cran.r-project.org/web/packages/ff/index.html) implements memory mapped arrays and provides a very fast implementation of indexing operations, this allows accessing cells of the array almost at the same speed as accessing those cells in a regular matrix object (hold on RAM).
+###Description
+Genetic data can be very large and often holding data in RAM is not feasible. In a [Memory Mapped File](http://en.wikipedia.org/wiki/Memory-mapped_file) the actual data is stored in the HD. The [ff R package](http://cran.r-project.org/web/packages/ff/index.html) implements memory mapped arrays and provides a very fast implementation of indexing operations, this allows accessing cells of the array almost at the same speed as accessing those cells in a regular matrix object (hold on RAM).
 
 However, with `ff` the array size is limited by the largest integer supported by the system; with genomic data we often exceed this. Therefore we are developing new classes (`rDMatrix` and `cDMatrix`) which are essentially collections of `ff` objects. In these classes we distribute a matrix either by rows (`rDMatrix`) or columns (cDMatrix) into multiple ff objects. We have developed indexing and many other methods that allows the user to deal with these objects as if they were regular matrices. In addition we have developed methods that can take `rDMatrix` or `cDMatrix` as input to compute genomic relationship matrices, etc.<br>
 
 The classes `cDMatrix` and `rDMatrix` were designed to hold genotype data (integer coding), the class `genData` contains three slots `@geno`, `@map` and `@pheno` and can be used to hold GWAS data.
 
-**Developers:** <br>
+###Developers
  
   - G. de los Campos (gdeloscampos@gmail.com) <br>
   - Paulino Perez (perpdgo@gmail.com) <br>
 
-**Classes & Methods:**
+###Classes & Methods:
   - `rDMatrix`:  row-distributed matrix (collection of `ff` objects) <br>
   - `cDMatrix:`  column-distributed matrix (collection of `ff` objects) <br>
   - `genData`:   a structure to hold genotype and phenotype data. Objects from this class contain two slots: `@geno` (`rDMatrix` or `cDMatrix`) `@map` (data.frame) and `@pheno` (data.frame).  <br>
@@ -31,5 +32,22 @@ The classes `cDMatrix` and `rDMatrix` were designed to hold genotype data (integ
   - `GWAS.lm()` uses a `genData` object to conduct single marker association tests using the `lm()` function of R.
 
 
-**Examples**
-	
+###Examples
+**Example 1: creating a genData object from a ped file**	
+```R
+# simulating an small pedigree
+ source('~/GitHub/mmap_matrices_R/source/cFF_rFF_and_genData_v4.r')
+ dir.create('~/dMatrix')
+ setwd('~/dMatrix')
+ n=5
+ p=10
+ simPED('smallPed.txt',n=n,p=p,propNA=.1)
+
+# creating the object
+ DATA=setGenData(fileIn="smallPed.txt",n=n, 
+                ,header=FALSE,dataType='integer',
+                idCol=2,nColSkip=6,returnData=TRUE)
+ DATA@geno
+ DATA@map
+ DATA@pheno
+```
