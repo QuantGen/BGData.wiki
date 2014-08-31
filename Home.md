@@ -51,3 +51,20 @@ The classes `cDMatrix` and `rDMatrix` were designed to hold genotype data (integ
  DATA@map
  DATA@pheno
 ```
+
+**Example 1: basic methods**	
+```R
+## Example 2: basic methods 
+
+  # some are already implemented
+  dim(DATA@geno)
+  nrow(DATA@geno)
+  ncol(DATA@geno)
+  rownames(DATA@geno)
+  colnames(DATA@geno)
+
+  #others not yet...
+  colSums(DATA@geno)
+```
+
+
