@@ -75,7 +75,9 @@ The classes `cDMatrix` and `rDMatrix` were designed to hold genotype data (integ
    X=mmap_array(Int8,(5,10),fileIn)
 ```
 
-**Example 4: Reading the ff object in Julia using mmap_array**	
+**Example 5: GWAS using lm and a rDMatrix **	
+
+
 
 
 
