@@ -76,6 +76,35 @@ The classes `cDMatrix` and `rDMatrix` were designed to hold genotype data (integ
 ```
 
 **Example 5: GWAS using lm and a rDMatrix **	
+```R
+rm(list=ls())
+ library(ff)
+ source('~/GitHub/mmap_matrices_R/source/cFF_rFF_and_genData_v4.r')
+ setwd('~/FF/genData_test_n_3K_p_1200K.raw/')
+
+ load('genData.RData')
+ n=nrow(genData@geno)
+ p=ncol(genData@geno)
+
+ nQTL=100
+ QTL=sample(1:p,size=nQTL)
+ h2=0.5
+ Z=genData@geno[,QTL] #extracts QTL genotypes
+ # imputing missing values (needed for the simulation, not for the GWAS)
+ for(i in 1:ncol(Z)){ Z[,i]=ifelse(is.na(Z[,i]),mean(Z[,i],na.rm=TRUE),Z[,i]) }
+ K=sum(apply(FUN=var,MARGIN=2,X=Z))
+ b=rnorm(n=length(QTL),sd=sqrt(h2/K))
+ signal=Z%*%b 
+ error=rnorm(n=n,sd=sqrt(1-h2))
+ sex=rbinom(size=1,prob=.5,n=n)
+ y=signal+sex+error
+
+ pheno=data.frame(id=rownames(genData@geno),sex=sex,y=y,stringsAsFactors=FALSE)
+
+ # Single marker regression using GWAS.lm
+ GWAS=GWAS.lm(baseline.model=as.formula('y~sex'),id.col=1,phen.data=pheno,
+             gen.data=genData@geno,verbose=TRUE,manhattan.plot=FALSE)
+```
 
 
 
