@@ -76,7 +76,7 @@ The classes `cDMatrix` and `rDMatrix` were designed to hold genotype data (integ
    X=mmap_array(Int8,(5,10),fileIn)
 ```
 
-**Example 5: GWAS using rDMatrix and GWAS.lm()**	```R
+**Example 5: GWAS using rDMatrix and GWAS.lm()**
 ```R
 rm(list=ls())
  library(ff)
