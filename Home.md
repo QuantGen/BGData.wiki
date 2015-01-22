@@ -80,7 +80,7 @@ The classes `cDMatrix` and `rDMatrix` were designed to hold genotype data (integ
   rm(list=ls())
   library(ff)
   source('~/GitHub/dMatrix/source/dMatrix.r')
-  setwd('~/FF/genData_test_n_3K_p_1200K.raw/')
+  setwd('~/dMatrix/genData_test_n_3K_p_1200K.raw/') # large simPED result with n=3000 and p=1200000
 
   load('genData.RData')
   n=nrow(genData@geno)
