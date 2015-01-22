@@ -35,17 +35,17 @@ The classes `cDMatrix` and `rDMatrix` were designed to hold genotype data (integ
 #### Example 1: creating a genData object from a ped file
 ```R
   # simulating an small pedigree
-  source('~/GitHub/mmap_matrices_R/source/dMatrix.r')
+  source('~/GitHub/dMatrix/source/dMatrix.r')
   dir.create('~/dMatrix')
   setwd('~/dMatrix')
   n=5
   p=10
-  simPED('smallPed.txt',n=n,p=p,propNA=.1)
+  simPED('smallPed.txt', n=n, p=p, propNA=.1)
 
   # creating the object
-  DATA=setGenData(fileIn="smallPed.txt",n=n, 
-                  header=FALSE,dataType='integer',
-                  idCol=2,nColSkip=6,returnData=TRUE)
+  DATA=setGenData(fileIn="smallPed.txt", n=n, 
+                  header=FALSE, dataType='integer',
+                  idCol=2, nColSkip=6, returnData=TRUE)
   DATA@geno
   DATA@map
   DATA@pheno
@@ -79,7 +79,7 @@ The classes `cDMatrix` and `rDMatrix` were designed to hold genotype data (integ
 ```R
   rm(list=ls())
   library(ff)
-  source('~/GitHub/mmap_matrices_R/source/cFF_rFF_and_genData_v4.r')
+  source('~/GitHub/dMatrix/source/dMatrix.r')
   setwd('~/FF/genData_test_n_3K_p_1200K.raw/')
 
   load('genData.RData')
@@ -87,26 +87,23 @@ The classes `cDMatrix` and `rDMatrix` were designed to hold genotype data (integ
   p=ncol(genData@geno)
 
   nQTL=100
-  QTL=sample(1:p,size=nQTL)
+  QTL=sample(1:p, size=nQTL)
   h2=0.5
   Z=genData@geno[,QTL] # extracts QTL genotypes
   # imputing missing values (needed for the simulation, not for the GWAS)
-  for(i in 1:ncol(Z)){ Z[,i]=ifelse(is.na(Z[,i]),mean(Z[,i],na.rm=TRUE),Z[,i]) }
-  K=sum(apply(FUN=var,MARGIN=2,X=Z))
-  b=rnorm(n=length(QTL),sd=sqrt(h2/K))
+  for(i in 1:ncol(Z)) {
+    Z[,i]=ifelse(is.na(Z[,i]), mean(Z[,i], na.rm=TRUE), Z[,i])
+  }
+  K=sum(apply(FUN=var, MARGIN=2, X=Z))
+  b=rnorm(n=length(QTL), sd=sqrt(h2/K))
   signal=Z%*%b 
-  error=rnorm(n=n,sd=sqrt(1-h2))
-  sex=rbinom(size=1,prob=.5,n=n)
+  error=rnorm(n=n, sd=sqrt(1-h2))
+  sex=rbinom(size=1, prob=.5, n=n)
   y=signal+sex+error
 
-  pheno=data.frame(id=rownames(genData@geno),sex=sex,y=y,stringsAsFactors=FALSE)
+  pheno=data.frame(id=rownames(genData@geno), sex=sex, y=y, stringsAsFactors=FALSE)
 
   # Single marker regression using GWAS.lm
-  GWAS=GWAS.lm(baseline.model=as.formula('y~sex'),id.col=1,phen.data=pheno,
-               gen.data=genData@geno,verbose=TRUE,manhattan.plot=FALSE)
+  GWAS=GWAS.lm(baseline.model=as.formula('y~sex'), id.col=1, phen.data=pheno,
+               gen.data=genData@geno, verbose=TRUE, manhattan.plot=FALSE)
 ```
-
-
-
-
-
