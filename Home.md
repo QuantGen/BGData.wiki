@@ -35,7 +35,7 @@ The classes `cDMatrix` and `rDMatrix` were designed to hold genotype data (integ
 **Example 1: creating a genData object from a ped file**	
 ```R
 # simulating an small pedigree
- source('~/GitHub/mmap_matrices_R/source/cFF_rFF_and_genData_v4.r')
+ source('~/GitHub/mmap_matrices_R/source/dMatrix.r')
  dir.create('~/dMatrix')
  setwd('~/dMatrix')
  n=5
