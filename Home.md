@@ -23,7 +23,7 @@ The classes `cDMatrix` and `rDMatrix` were designed to hold genotype data (integ
 - `chunks(x)` returns information about how the `rDMatrix` or `cDMatrix` is split into chunks (each chunk is an `ff` object).
 - `colindexes(x,columns)` returns the global (in the `cDMatrix` object) and local (in each of the `ff` objects that constitute the chunks of the `cDMatrix`) indexes for a set of columns.
 - `rowindexes(x,columns)` returns the global (in the `rDMatrix` object) and local (in each of the `ff` objects that constitute the chunks of the `rDMatrix`) indexes for a set of rows.
-- `getG(x,...)` comutes a genomic relationship matrix (xx') with different possibilities for centering and scaling.
+- `getG(x,...)` computes a genomic relationship matrix (xx') with different possibilities for centering and scaling.
 
 #### Methods Implemented for `genData`
 - `setGenData()` can be used to create a `genData` (including the `rDMatrix` or `cDMatrix`) from an ASCII file containing the genotypes (individuals in rows, markers in columns, e.g., see raw format in [plink](http://pngu.mgh.harvard.edu/~purcell/plink/dataman.shtml)).
