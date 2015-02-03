@@ -102,7 +102,7 @@ The classes `cDMatrix` and `rDMatrix` were designed to hold genotype data (integ
                gen.data=genData@geno, verbose=TRUE, manhattan.plot=FALSE)
 ```
 
-#### Example 4: Reading the ff object in Julia using mmap_array	
+#### Example 5: Reading the ff object in Julia using mmap_array	
 ```julia
   fileIn=open("genos.bin","r")
   X=mmap_array(Int8,(5,10),fileIn)
