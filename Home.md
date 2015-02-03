@@ -69,13 +69,7 @@ The classes `cDMatrix` and `rDMatrix` were designed to hold genotype data (integ
   G=getG(DATA@geno)
 ```
 
-#### Example 4: Reading the ff object in Julia using mmap_array	
-```julia
-  fileIn=open("genos.bin","r")
-  X=mmap_array(Int8,(5,10),fileIn)
-```
-
-#### Example 5: GWAS using rDMatrix and GWAS.lm()
+#### Example 4: GWAS using rDMatrix and GWAS.lm()
 ```R
   rm(list=ls())
   library(ff)
@@ -106,4 +100,10 @@ The classes `cDMatrix` and `rDMatrix` were designed to hold genotype data (integ
   # Single marker regression using GWAS.lm
   GWAS=GWAS.lm(baseline.model=as.formula('y~sex'), id.col=1, phen.data=pheno,
                gen.data=genData@geno, verbose=TRUE, manhattan.plot=FALSE)
+```
+
+#### Example 4: Reading the ff object in Julia using mmap_array	
+```julia
+  fileIn=open("genos.bin","r")
+  X=mmap_array(Int8,(5,10),fileIn)
 ```
