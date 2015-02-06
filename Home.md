@@ -8,7 +8,8 @@ However, with `ff` the array size is limited by the largest integer supported by
 The classes `cDMatrix` and `rDMatrix` were designed to hold genotype data (integer coding), the class `genData` contains three slots `@geno`, `@map` and `@pheno` and can be used to hold GWAS data.
 
 ### Developers
-- G. de los Campos (gdeloscampos@gmail.com)
+- Gustavo de los Campos (gdeloscampos@gmail.com)
+- Alexander Grüneberg (alexander.grueneberg@googlemail.com)
 - Paulino Perez (perpdgo@gmail.com)
 
 ### Classes & Methods
