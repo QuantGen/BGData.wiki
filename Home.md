@@ -103,7 +103,13 @@ The classes `cDMatrix` and `rDMatrix` were designed to hold genotype data (integ
                gen.data=genData@geno, verbose=TRUE, manhattan.plot=FALSE)
 ```
 
-#### Example 5: Reading the ff object in Julia using mmap_array	
+#### Example 5: Adding columns to phenotype data
+```R
+  newPheno <- data.frame(SUBJECT.NAME=genData@pheno$SUBJECT.NAME, NEWCOLUMN=1:nrow(genData@pheno))
+  genData@pheno <- merge(genData@pheno,newPheno,by='SUBJECT.NAME',sort=FALSE)
+```
+
+#### Example 6: Reading the ff object in Julia using mmap_array	
 ```julia
   fileIn=open("genos.bin","r")
   X=mmap_array(Int8,(5,10),fileIn)
