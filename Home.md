@@ -60,9 +60,12 @@ The classes `cDMatrix` and `rDMatrix` were designed to hold genotype data (integ
   ncol(DATA@geno)
   rownames(DATA@geno)
   colnames(DATA@geno)
-
-  # others not yet...
-  colSums(DATA@geno)
+  rowSums.DMatrix(DATA@geno)
+  colSums.DMatrix(DATA@geno)
+  rowMeans.DMatrix(DATA@geno)
+  colMeans.DMatrix(DATA@geno)
+  summary.DMatrix(DATA@geno)
+  summary.DMatrix(DATA@geno, MARGIN=1)
 ```
 
 #### Example 3: G-Matrix
