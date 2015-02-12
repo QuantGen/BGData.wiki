@@ -47,9 +47,9 @@ p=10
 simPED('smallPed.txt', n=n, p=p, propNA=.1)
 
 # creating the object
-DATA=setGenData(fileIn="smallPed.txt", n=n, 
-                header=FALSE, dataType='integer',
-                idCol=2, nColSkip=6, returnData=TRUE)
+genData<-setGenData(fileIn="smallPed.txt", n=n, 
+                    header=FALSE, dataType='integer',
+                    idCol=2, nColSkip=6, returnData=TRUE)
 DATA@geno
 DATA@map
 DATA@pheno
@@ -58,23 +58,23 @@ DATA@pheno
 #### Example 2: basic methods
 ```R
 # some are already implemented
-dim(DATA@geno)
-nrow(DATA@geno)
-ncol(DATA@geno)
-rownames(DATA@geno)
-colnames(DATA@geno)
-dimnames(DATA@geno)
-rowSums.DMatrix(DATA@geno)
-colSums.DMatrix(DATA@geno)
-rowMeans.DMatrix(DATA@geno)
-colMeans.DMatrix(DATA@geno)
-summary.DMatrix(DATA@geno)
-summary.DMatrix(DATA@geno, MARGIN=1)
+dim(genData@geno)
+nrow(genData@geno)
+ncol(genData@geno)
+rownames(genData@geno)
+colnames(genData@geno)
+dimnames(genData@geno)
+rowSums.DMatrix(genData@geno)
+colSums.DMatrix(genData@geno)
+rowMeans.DMatrix(genData@geno)
+colMeans.DMatrix(genData@geno)
+summary.DMatrix(genData@geno)
+summary.DMatrix(genData@geno, MARGIN=1)
 ```
 
 #### Example 3: G-Matrix
 ```R
-G=getG(DATA@geno)
+G=getG(genData@geno)
 ```
 
 #### Example 4: GWAS using rDMatrix and GWAS.lm()
