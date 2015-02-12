@@ -41,80 +41,80 @@ The classes `cDMatrix` and `rDMatrix` were designed to hold genotype data (integ
 
 #### Example 1: creating a genData object from a ped file
 ```R
-  # simulating an small genotype file (in plink's 'raw' format)
-  n=5
-  p=10
-  simPED('smallPed.txt', n=n, p=p, propNA=.1)
+# simulating an small genotype file (in plink's 'raw' format)
+n=5
+p=10
+simPED('smallPed.txt', n=n, p=p, propNA=.1)
 
-  # creating the object
-  DATA=setGenData(fileIn="smallPed.txt", n=n, 
-                  header=FALSE, dataType='integer',
-                  idCol=2, nColSkip=6, returnData=TRUE)
-  DATA@geno
-  DATA@map
-  DATA@pheno
+# creating the object
+DATA=setGenData(fileIn="smallPed.txt", n=n, 
+                header=FALSE, dataType='integer',
+                idCol=2, nColSkip=6, returnData=TRUE)
+DATA@geno
+DATA@map
+DATA@pheno
 ```
 
 #### Example 2: basic methods
 ```R
-  # some are already implemented
-  dim(DATA@geno)
-  nrow(DATA@geno)
-  ncol(DATA@geno)
-  rownames(DATA@geno)
-  colnames(DATA@geno)
-  rowSums.DMatrix(DATA@geno)
-  colSums.DMatrix(DATA@geno)
-  rowMeans.DMatrix(DATA@geno)
-  colMeans.DMatrix(DATA@geno)
-  summary.DMatrix(DATA@geno)
-  summary.DMatrix(DATA@geno, MARGIN=1)
+# some are already implemented
+dim(DATA@geno)
+nrow(DATA@geno)
+ncol(DATA@geno)
+rownames(DATA@geno)
+colnames(DATA@geno)
+rowSums.DMatrix(DATA@geno)
+colSums.DMatrix(DATA@geno)
+rowMeans.DMatrix(DATA@geno)
+colMeans.DMatrix(DATA@geno)
+summary.DMatrix(DATA@geno)
+summary.DMatrix(DATA@geno, MARGIN=1)
 ```
 
 #### Example 3: G-Matrix
 ```R
-  G=getG(DATA@geno)
+G=getG(DATA@geno)
 ```
 
 #### Example 4: GWAS using rDMatrix and GWAS.lm()
 ```R
-  rm(list=ls())
-  library(ff)
+rm(list=ls())
+library(ff)
 
-  load('genData.RData')
-  n=nrow(genData@geno)
-  p=ncol(genData@geno)
+load('genData.RData')
+n=nrow(genData@geno)
+p=ncol(genData@geno)
 
-  nQTL=100
-  QTL=sample(1:p, size=nQTL)
-  h2=0.5
-  Z=genData@geno[,QTL] # extracts QTL genotypes
-  # imputing missing values (needed for the simulation, not for the GWAS)
-  for(i in 1:ncol(Z)) {
-    Z[,i]=ifelse(is.na(Z[,i]), mean(Z[,i], na.rm=TRUE), Z[,i])
-  }
-  K=sum(apply(FUN=var, MARGIN=2, X=Z))
-  b=rnorm(n=length(QTL), sd=sqrt(h2/K))
-  signal=Z%*%b 
-  error=rnorm(n=n, sd=sqrt(1-h2))
-  sex=rbinom(size=1, prob=.5, n=n)
-  y=signal+sex+error
+nQTL=100
+QTL=sample(1:p, size=nQTL)
+h2=0.5
+Z=genData@geno[,QTL] # extracts QTL genotypes
+# imputing missing values (needed for the simulation, not for the GWAS)
+for(i in 1:ncol(Z)) {
+  Z[,i]=ifelse(is.na(Z[,i]), mean(Z[,i], na.rm=TRUE), Z[,i])
+}
+K=sum(apply(FUN=var, MARGIN=2, X=Z))
+b=rnorm(n=length(QTL), sd=sqrt(h2/K))
+signal=Z%*%b 
+error=rnorm(n=n, sd=sqrt(1-h2))
+sex=rbinom(size=1, prob=.5, n=n)
+y=signal+sex+error
 
-  pheno=data.frame(id=rownames(genData@geno), sex=sex, y=y, stringsAsFactors=FALSE)
+pheno=data.frame(id=rownames(genData@geno), sex=sex, y=y, stringsAsFactors=FALSE)
 
-  # Single marker regression using GWAS.lm
-  GWAS=GWAS.lm(baseline.model=as.formula('y~sex'), id.col=1, phen.data=pheno,
-               gen.data=genData@geno, verbose=TRUE, manhattan.plot=FALSE)
+# Single marker regression using GWAS.lm
+GWAS=GWAS.lm(baseline.model=as.formula('y~sex'), id.col=1, phen.data=pheno,
+             gen.data=genData@geno, verbose=TRUE, manhattan.plot=FALSE)
 ```
 
 #### Example 5: Adding columns to phenotype data
 ```R
-  newPheno <- data.frame(SUBJECT.NAME=genData@pheno$SUBJECT.NAME, NEWCOLUMN=1:nrow(genData@pheno))
-  genData@pheno <- merge(genData@pheno,newPheno,by='SUBJECT.NAME',sort=FALSE)
+newPheno <- data.frame(SUBJECT.NAME=genData@pheno$SUBJECT.NAME, NEWCOLUMN=1:nrow(genData@pheno))
+genData@pheno <- merge(genData@pheno,newPheno,by='SUBJECT.NAME',sort=FALSE)
 ```
 
 #### Example 6: Reading the ff object in Julia using mmap_array	
 ```julia
-  fileIn=open("genos.bin","r")
-  X=mmap_array(Int8,(5,10),fileIn)
+fileIn=open("genos.bin","r")
+X=mmap_array(Int8,(5,10),fileIn)
 ```
