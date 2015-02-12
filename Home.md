@@ -80,14 +80,16 @@ G=getG(genData@geno)
 #### Example 4: GWAS
 ```R
 # Convert dataset to genData
-genData <- setGenData(fileIn='mice.ped.gz', n=1814, header=T, dataType='integer', nColSkip=17, idCol=1)
+genData <- setGenData(fileIn='mice.ped.gz', n=1814, header=T
+                      dataType='integer', nColSkip=17, idCol=1)
 # Run GWAS
 GWAS(formula=Obesity.BMI~Litter+GENDER, data=genData, method='lm')
 ```
 
 #### Example 5: Adding columns to phenotype data
 ```R
-newPheno <- data.frame(SUBJECT.NAME=genData@pheno$SUBJECT.NAME, NEWCOLUMN=1:nrow(genData@pheno))
+newPheno <- data.frame(SUBJECT.NAME=genData@pheno$SUBJECT.NAME,
+                       NEWCOLUMN=1:nrow(genData@pheno))
 genData@pheno <- merge(genData@pheno,newPheno,by='SUBJECT.NAME',sort=FALSE)
 ```
 
