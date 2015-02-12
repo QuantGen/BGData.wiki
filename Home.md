@@ -77,35 +77,12 @@ summary.DMatrix(genData@geno, MARGIN=1)
 G=getG(genData@geno)
 ```
 
-#### Example 4: GWAS using rDMatrix and GWAS.lm()
+#### Example 4: GWAS
 ```R
-rm(list=ls())
-library(ff)
-
-load('genData.RData')
-n=nrow(genData@geno)
-p=ncol(genData@geno)
-
-nQTL=100
-QTL=sample(1:p, size=nQTL)
-h2=0.5
-Z=genData@geno[,QTL] # extracts QTL genotypes
-# imputing missing values (needed for the simulation, not for the GWAS)
-for(i in 1:ncol(Z)) {
-  Z[,i]=ifelse(is.na(Z[,i]), mean(Z[,i], na.rm=TRUE), Z[,i])
-}
-K=sum(apply(FUN=var, MARGIN=2, X=Z))
-b=rnorm(n=length(QTL), sd=sqrt(h2/K))
-signal=Z%*%b 
-error=rnorm(n=n, sd=sqrt(1-h2))
-sex=rbinom(size=1, prob=.5, n=n)
-y=signal+sex+error
-
-pheno=data.frame(id=rownames(genData@geno), sex=sex, y=y, stringsAsFactors=FALSE)
-
-# Single marker regression using GWAS.lm
-GWAS=GWAS.lm(baseline.model=as.formula('y~sex'), id.col=1, phen.data=pheno,
-             gen.data=genData@geno, verbose=TRUE, manhattan.plot=FALSE)
+# Convert dataset to genData
+genData <- setGenData(fileIn='mice.ped.gz', n=1814, header=T, dataType='integer', nColSkip=17, idCol=1)
+# Run GWAS
+GWAS(formula=Obesity.BMI~Litter+GENDER, data=genData, method='lm')
 ```
 
 #### Example 5: Adding columns to phenotype data
