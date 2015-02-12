@@ -33,12 +33,15 @@ The classes `cDMatrix` and `rDMatrix` were designed to hold genotype data (integ
 
 ### Examples
 
+#### Prerequisites
+
+1. Download the code: https://raw.githubusercontent.com/gdlc/dMatrix/master/source/dMatrix.r
+2. Download example data: https://github.com/gdlc/dMatrix/raw/master/data/mice.ped.gz
+3. Source the code from the same directory: `source('dMatrix.r')`
+
 #### Example 1: creating a genData object from a ped file
 ```R
   # simulating an small genotype file (in plink's 'raw' format)
-  source('~/GitHub/dMatrix/source/dMatrix.r')
-  dir.create('~/dMatrix')
-  setwd('~/dMatrix')
   n=5
   p=10
   simPED('smallPed.txt', n=n, p=p, propNA=.1)
@@ -77,8 +80,6 @@ The classes `cDMatrix` and `rDMatrix` were designed to hold genotype data (integ
 ```R
   rm(list=ls())
   library(ff)
-  source('~/GitHub/dMatrix/source/dMatrix.r')
-  setwd('~/dMatrix/genData_test_n_3K_p_1200K.raw/') # large simPED result with n=3000 and p=1200000
 
   load('genData.RData')
   n=nrow(genData@geno)
