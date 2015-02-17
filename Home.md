@@ -39,25 +39,41 @@ The classes `cDMatrix` and `rDMatrix` were designed to hold genotype data (integ
 2. Download example data: https://github.com/gdlc/dMatrix/raw/master/data/mice.ped.gz
 3. Source the code from the same directory: `source('dMatrix.r')`
 
-#### Example 1: creating a genData object from a ped file
-```R
-# simulating an small genotype file (in plink's 'raw' format)
-n=5
-p=10
-simPED('smallPed.txt', n=n, p=p, propNA=.1)
+The example data was generated from the mice dataset of the BGLR package. It is not strictly a PED file: there are more than six initial columns and the order of the columns is not according to the specification, but the dMatrix package is flexible enough to read it thanks to the `nColSkip` and `idCol` parameters.
 
-# creating the object
-genData<-setGenData(fileIn="smallPed.txt", n=n, 
-                    header=FALSE, dataType='integer',
-                    idCol=2, nColSkip=6, returnData=TRUE)
-DATA@geno
-DATA@map
-DATA@pheno
+We have uploaded it for convenience, but you can also generate it in the following way:
+
+```R
+library(BGLR)
+data(mice)
+write.table(cbind(mice.pheno, mice.X), 'mice.ped', quote=FALSE, row.names=FALSE)
 ```
 
-#### Example 2: basic methods
+#### Example 1: Converting example data to `genData`
 ```R
-# some are already implemented
+genData <- setGenData(fileIn='data/mice.ped.gz', header=T, n=1814, dataType='integer', nColSkip=17, idCol=1)
+genData@pheno
+genData@geno
+genData@map
+```
+
+#### Example 2: Loading `genData` again after closing R
+```R
+rm(list=ls())
+setwd('genData_mice.ped/') # It is important to be in the same directory as the RData file.
+load('genData.RData')
+genData@pheno
+genData@geno
+genData@map
+```
+
+#### Example 3: Exploring operators
+```R
+genData@geno[1,]
+genData@geno[,1]
+genData@geno[1:10,]
+genData@geno[,1:10]
+genData@geno[1,1]
 dim(genData@geno)
 nrow(genData@geno)
 ncol(genData@geno)
@@ -72,28 +88,33 @@ summary.DMatrix(genData@geno)
 summary.DMatrix(genData@geno, MARGIN=1)
 ```
 
-#### Example 3: G-Matrix
+#### Example 4: Generating the G Matrix
 ```R
-G=getG(genData@geno)
+G <- getG(genData@geno)
 ```
 
-#### Example 4: GWAS
+#### Example 5: Running GWASes with different regression methods
 ```R
-# Convert dataset to genData
-genData <- setGenData(fileIn='mice.ped.gz', n=1814, header=T
-                      dataType='integer', nColSkip=17, idCol=1)
-# Run GWAS
-GWAS(formula=Obesity.BMI~Litter+GENDER, data=genData, method='lm')
+# lm
+GWAS(formula=Obesity.BMI~GENDER+Litter, data=genData, method='lm')
+
+# glm
+genData@pheno$GENDER01 <- ifelse(genData@pheno[,'GENDER']=='M', 1, 0)
+GWAS(formula=GENDER01~1, data=genData, method='glm', family='binomial')
+
+# lmer
+library(lme4)
+GWAS(formula=Obesity.BMI~GENDER+Litter+(1|cage), data=genData, method='lmer')
 ```
 
-#### Example 5: Adding columns to phenotype data
+#### Example 6: Adding columns to phenotype data
 ```R
 newPheno <- data.frame(SUBJECT.NAME=genData@pheno$SUBJECT.NAME,
                        NEWCOLUMN=1:nrow(genData@pheno))
-genData@pheno <- merge(genData@pheno,newPheno,by='SUBJECT.NAME',sort=FALSE)
+genData@pheno <- merge(genData@pheno, newPheno, by='SUBJECT.NAME', sort=FALSE)
 ```
 
-#### Example 6: Reading the ff object in Julia using mmap_array	
+#### Example 7: Reading the ff object in Julia using mmap_array	
 ```julia
 fileIn=open("genos.bin","r")
 X=mmap_array(Int8,(5,10),fileIn)
