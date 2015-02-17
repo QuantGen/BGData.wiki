@@ -51,7 +51,8 @@ write.table(cbind(mice.pheno, mice.X), 'mice.ped', quote=FALSE, row.names=FALSE)
 
 #### Example 1: Converting example data to `genData`
 ```R
-genData <- setGenData(fileIn='data/mice.ped.gz', header=T, n=1814, dataType='integer', nColSkip=17, idCol=1)
+genData <- setGenData(fileIn='data/mice.ped.gz', header=T, n=1814,
+                      dataType='integer', nColSkip=17, idCol=1)
 genData@pheno
 genData@geno
 genData@map
@@ -60,7 +61,8 @@ genData@map
 #### Example 2: Loading `genData` again after closing R
 ```R
 rm(list=ls())
-setwd('genData_mice.ped/') # It is important to be in the same directory as the RData file.
+# It is important to be in the same directory as the RData file.
+setwd('genData_mice.ped/')
 load('genData.RData')
 genData@pheno
 genData@geno
