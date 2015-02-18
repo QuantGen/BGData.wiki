@@ -28,9 +28,9 @@ The classes `cDMatrix` and `rDMatrix` were designed to hold genotype data, the c
 - `colSums(x)`, `colMeans(x)`, `rowSums(x)`, `rowMeans(x)`
 - `summary(x, MARGIN)`
 - `chunks(x)` returns information about how the `rDMatrix` or `cDMatrix` is split into chunks (each chunk is an `ff` object)
-- `colindexes(x,columns)` returns the global (in the `cDMatrix` object) and local (in each of the `ff` objects that constitute the chunks of the `cDMatrix`) indexes for a set of columns
-- `rowindexes(x,columns)` returns the global (in the `rDMatrix` object) and local (in each of the `ff` objects that constitute the chunks of the `rDMatrix`) indexes for a set of rows
-- `getG(x,...)` computes a genomic relationship matrix (XX') with options for centering and scaling
+- `colindexes(x, columns)` returns the global (in the `cDMatrix` object) and local (in each of the `ff` objects that constitute the chunks of the `cDMatrix`) indexes for a set of columns
+- `rowindexes(x, columns)` returns the global (in the `rDMatrix` object) and local (in each of the `ff` objects that constitute the chunks of the `rDMatrix`) indexes for a set of rows
+- `getG(x, ...)` computes a genomic relationship matrix (XX') with options for centering and scaling
 
 #### Methods Implemented for `genData`
 - `setGenData()` can be used to create a `genData` (including the `rDMatrix` or `cDMatrix`) from an ASCII file containing the phenotypes and genotypes (individuals in rows, phenotypes in the first few columns, markers in the remaining columns, e.g. the raw format in [plink](http://pngu.mgh.harvard.edu/~purcell/plink/dataman.shtml))
