@@ -87,12 +87,12 @@ ncol(genData@geno)
 rownames(genData@geno)
 colnames(genData@geno)
 dimnames(genData@geno)
-rowSums.DMatrix(genData@geno)
-colSums.DMatrix(genData@geno)
-rowMeans.DMatrix(genData@geno)
-colMeans.DMatrix(genData@geno)
-summary.DMatrix(genData@geno)
-summary.DMatrix(genData@geno, MARGIN=1)
+rowSums(genData@geno)
+colSums(genData@geno)
+rowMeans(genData@geno)
+colMeans(genData@geno)
+summary(genData@geno) # by row
+summary(genData@geno, MARGIN=1) # by column
 ```
 
 #### Running GWASes with different regression methods
