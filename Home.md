@@ -61,7 +61,8 @@ genData@map
 #### Example 2: Loading `genData` again after closing R
 ```R
 rm(list=ls())
-# Note: the working directory must be the one where the binary files (geno*.bin) are saved.
+# Note: the working directory must be the one where the binary files 
+#       (geno*.bin) are saved.
 setwd('genData_mice.ped/')
 load('genData.RData')
 genData@pheno
@@ -106,7 +107,8 @@ fmGLM<-GWAS(formula=GENDER01~1, data=genData, method='glm', family='binomial')
 
 # lmer
 library(lme4)
-fmLMER<-GWAS(formula=Obesity.BMI~GENDER+Litter+(1|cage), data=genData, method='lmer')
+fmLMER<-GWAS(formula=Obesity.BMI~GENDER+Litter+(1|cage), 
+             data=genData, method='lmer')
 ```
 
 #### Example 6: Adding columns to phenotype data
