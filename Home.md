@@ -28,7 +28,7 @@ The classes `cDMatrix` and `rDMatrix` were designed to hold genotype data (integ
 
 #### Methods Implemented for `genData`
 - `setGenData()` can be used to create a `genData` (including the `rDMatrix` or `cDMatrix`) from an ASCII file containing the genotypes (individuals in rows, markers in columns, e.g., see raw format in [plink](http://pngu.mgh.harvard.edu/~purcell/plink/dataman.shtml)).
-- `GWAS.lm()` uses a `genData` object to conduct single marker association tests using the `lm()` function of R.
+- `GWAS` uses a `genData` object to conduct single marker association tests using regression methods such as `lm()`, `glm()` or `lmer()`  function of R.
 
 
 ### Examples
@@ -49,7 +49,7 @@ data(mice)
 write.table(cbind(mice.pheno, mice.X), 'mice.ped', quote=FALSE, row.names=FALSE)
 ```
 
-#### Example 1: Converting example data to `genData`
+#### Example 1: Converting an ASCII file (e.g. ped format) to `genData`
 ```R
 genData <- setGenData(fileIn='data/mice.ped.gz', header=T, n=1814,
                       dataType='integer', nColSkip=17, idCol=1)
@@ -61,7 +61,7 @@ genData@map
 #### Example 2: Loading `genData` again after closing R
 ```R
 rm(list=ls())
-# It is important to be in the same directory as the RData file.
+# Note: the working directory must be the one where the binary files (geno*.bin) are saved.
 setwd('genData_mice.ped/')
 load('genData.RData')
 genData@pheno
