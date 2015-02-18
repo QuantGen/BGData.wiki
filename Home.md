@@ -50,7 +50,8 @@ We have uploaded it for convenience, but you can also generate it in the followi
 ```R
 library(BGLR)
 data(mice)
-write.table(cbind(mice.pheno, mice.X), 'mice.ped', quote=FALSE, row.names=FALSE)
+write.table(cbind(mice.pheno, mice.X), 'mice.ped', quote=FALSE,
+            row.names=FALSE)
 ```
 
 #### Converting an ASCII file (e.g. PED format) to `genData`
@@ -101,7 +102,8 @@ fmLM <- GWAS(formula=Obesity.BMI~GENDER+Litter, data=genData, method='lm')
 
 # glm (set plot=TRUE to get a Manhattan plot of the p values)
 genData@pheno$GENDER01 <- ifelse(genData@pheno[,'GENDER'] == 'M', 1, 0)
-fmGLM <- GWAS(formula=GENDER01~1, data=genData, method='glm', family='binomial')
+fmGLM <- GWAS(formula=GENDER01~1, data=genData, method='glm',
+              family='binomial')
 
 # lmer
 library(lme4)
