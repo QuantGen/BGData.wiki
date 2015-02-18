@@ -102,7 +102,7 @@ fmLM <- GWAS(formula=Obesity.BMI~GENDER+Litter, data=genData, method='lm')
 
 # glm (set plot=TRUE to get a Manhattan plot of the p values)
 genData@pheno$GENDER01 <- ifelse(genData@pheno[,'GENDER'] == 'M', 1, 0)
-fmGLM <- GWAS(formula=GENDER01~1, data=genData, method='glm',
+fmGLM <- GWAS(formula=GENDER01~Obesity.BMI, data=genData, method='glm',
               family='binomial')
 
 # lmer
