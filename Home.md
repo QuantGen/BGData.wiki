@@ -31,7 +31,7 @@ The classes `cDMatrix` and `rDMatrix` were designed to hold genotype data (integ
 - `GWAS` uses a `genData` object to conduct single marker association tests using regression methods such as `lm()`, `glm()` or `lmer()`.
 
 
-### Examples
+### Introduction
 
 #### Prerequisites
 
@@ -39,7 +39,7 @@ The classes `cDMatrix` and `rDMatrix` were designed to hold genotype data (integ
 2. Download example data: https://github.com/gdlc/dMatrix/raw/master/data/mice.ped.gz
 3. Source the code from the same directory: `source('dMatrix.r')`
 
-The example data was generated from the mice dataset of the BGLR package. It is not strictly a PED file: there are more than six initial columns and the order of the columns is not according to the specification, but the dMatrix package is flexible enough to read it thanks to the `nColSkip` and `idCol` parameters.
+The example data was generated from the `mice` dataset of the `BGLR` package. It is not strictly a PED file: there are more than six initial columns and the order of the columns is not according to the specification, but the dMatrix package is flexible enough to read it thanks to the `nColSkip` and `idCol` parameters.
 
 We have uploaded it for convenience, but you can also generate it in the following way:
 
@@ -49,7 +49,7 @@ data(mice)
 write.table(cbind(mice.pheno, mice.X), 'mice.ped', quote=FALSE, row.names=FALSE)
 ```
 
-#### Example 1: Converting an ASCII file (e.g. ped format) to `genData`
+#### Converting an ASCII file (e.g. PED format) to `genData`
 ```R
 genData <- setGenData(fileIn='data/mice.ped.gz', header=T, n=1814,
                       dataType='integer', nColSkip=17, idCol=1)
@@ -58,11 +58,11 @@ genData@geno
 genData@map
 ```
 
-#### Example 2: Loading `genData` again after closing R
+#### Loading `genData` again after closing R
 ```R
 rm(list=ls())
-# Note: the working directory must be the one where the binary files 
-#       (geno*.bin) are saved.
+# Note: The working directory must be the one where the binary files 
+#       (geno_*.bin) are saved.
 setwd('genData_mice.ped/')
 load('genData.RData')
 genData@pheno
@@ -70,7 +70,7 @@ genData@geno
 genData@map
 ```
 
-#### Example 3: Exploring operators
+#### Exploring operators
 ```R
 genData@geno[1,]
 genData@geno[,1]
@@ -91,35 +91,35 @@ summary.DMatrix(genData@geno)
 summary.DMatrix(genData@geno, MARGIN=1)
 ```
 
-#### Example 4: Generating the G Matrix
-```R
-G <- getG(genData@geno)
-```
-
-#### Example 5: Running GWASes with different regression methods
+#### Running GWASes with different regression methods
 ```R
 # lm
-fmLM<-GWAS(formula=Obesity.BMI~GENDER+Litter, data=genData, method='lm')
+fmLM <- GWAS(formula=Obesity.BMI~GENDER+Litter, data=genData, method='lm')
 
 # glm
-genData@pheno$GENDER01 <- ifelse(genData@pheno[,'GENDER']=='M', 1, 0)
-fmGLM<-GWAS(formula=GENDER01~1, data=genData, method='glm', family='binomial')
+genData@pheno$GENDER01 <- ifelse(genData@pheno[,'GENDER'] == 'M', 1, 0)
+fmGLM <- GWAS(formula=GENDER01~1, data=genData, method='glm', family='binomial')
 
 # lmer
 library(lme4)
-fmLMER<-GWAS(formula=Obesity.BMI~GENDER+Litter+(1|cage), 
-             data=genData, method='lmer')
+fmLMER <- GWAS(formula=Obesity.BMI~GENDER+Litter+(1|cage), 
+               data=genData, method='lmer')
 ```
 
-#### Example 6: Adding columns to phenotype data
+#### Adding columns to phenotype data
 ```R
 newPheno <- data.frame(SUBJECT.NAME=genData@pheno$SUBJECT.NAME,
                        NEWCOLUMN=1:nrow(genData@pheno))
 genData@pheno <- merge(genData@pheno, newPheno, by='SUBJECT.NAME', sort=FALSE)
 ```
 
-#### Example 7: Reading the ff object in Julia using mmap_array	
+#### Generating the G Matrix
+```R
+G <- getG(genData@geno)
+```
+
+#### Reading the `ff` objects in [Julia](http://julialang.org/) using `mmap_array`
 ```julia
-fileIn=open("genos.bin","r")
-X=mmap_array(Int8,(5,10),fileIn)
+fileIn = open("geno_1.bin", "r")
+X = mmap_array(Int8, (5, 10), fileIn)
 ```
