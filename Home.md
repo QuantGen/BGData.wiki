@@ -24,9 +24,7 @@ The classes `cDMatrix` and `rDMatrix` were designed to hold genotype data, the c
 - `x[,]<-` Replacement
 - `dim(x)`, `nrow(x)`, `ncol(x) `  
 - `rownames(x)`, `colnames(x)`
-- `apply(x, MARGIN, FUN)`
 - `colSums(x)`, `colMeans(x)`, `rowSums(x)`, `rowMeans(x)`
-- `summary(x, MARGIN)`
 - `chunks(x)` returns information about how the `rDMatrix` or `cDMatrix` is split into chunks (each chunk is an `ff` object)
 - `colindexes(x, columns)` returns the global (in the `cDMatrix` object) and local (in each of the `ff` objects that constitute the chunks of the `cDMatrix`) indexes for a set of columns
 - `rowindexes(x, columns)` returns the global (in the `rDMatrix` object) and local (in each of the `ff` objects that constitute the chunks of the `rDMatrix`) indexes for a set of rows
@@ -59,21 +57,21 @@ write.table(cbind(mice.pheno, mice.X), 'mice.ped', quote=FALSE, row.names=FALSE)
 ```R
 genData <- setGenData(fileIn='data/mice.ped.gz', header=T, n=1814,
                       dataType='integer', nColSkip=17, idCol=1)
-genData@pheno
-genData@geno
-genData@map
+head(genData@pheno)
+dim(genData@geno)
+dim(genData@map)
 ```
 
 #### Loading `genData` again after closing R
 ```R
-rm(list=ls())
+rm(genData)
 # Note: The working directory must be the one where the binary files 
 #       (geno_*.bin) are saved.
 setwd('genData_mice.ped/')
 load('genData.RData')
-genData@pheno
-genData@geno
-genData@map
+head(genData@pheno)
+dim(genData@geno)
+dim(genData@map)
 ```
 
 #### Exploring operators
@@ -94,8 +92,6 @@ rowSums(genData@geno)
 colSums(genData@geno)
 rowMeans(genData@geno)
 colMeans(genData@geno)
-summary(genData@geno) # by row
-summary(genData@geno, MARGIN=1) # by column
 ```
 
 #### Running GWASes with different regression methods
