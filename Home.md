@@ -98,15 +98,15 @@ G <- getG(genData@geno)
 #### Example 5: Running GWASes with different regression methods
 ```R
 # lm
-GWAS(formula=Obesity.BMI~GENDER+Litter, data=genData, method='lm')
+fmLM<-GWAS(formula=Obesity.BMI~GENDER+Litter, data=genData, method='lm')
 
 # glm
 genData@pheno$GENDER01 <- ifelse(genData@pheno[,'GENDER']=='M', 1, 0)
-GWAS(formula=GENDER01~1, data=genData, method='glm', family='binomial')
+fmGLM<-GWAS(formula=GENDER01~1, data=genData, method='glm', family='binomial')
 
 # lmer
 library(lme4)
-GWAS(formula=Obesity.BMI~GENDER+Litter+(1|cage), data=genData, method='lmer')
+fmLMER<-GWAS(formula=Obesity.BMI~GENDER+Litter+(1|cage), data=genData, method='lmer')
 ```
 
 #### Example 6: Adding columns to phenotype data
