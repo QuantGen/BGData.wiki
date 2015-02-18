@@ -62,7 +62,7 @@ dim(genData@geno)
 dim(genData@map)
 ```
 
-#### Loading `genData` again after closing R
+#### Reloading `genData` from the filesystem
 ```R
 rm(genData)
 # Note: The working directory must be the one where the binary files 
