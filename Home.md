@@ -5,7 +5,7 @@ Genetic data can be very large and often holding data in RAM is not feasible. In
 
 However, with `ff` the array size is limited by the largest integer supported by the system; with genomic data we often exceed this. Therefore we are developing new classes (`rDMatrix` and `cDMatrix`) which are essentially collections of `ff` objects. In these classes we distribute a matrix either by rows (`rDMatrix`) or columns (`cDMatrix`) into multiple `ff` objects. We have developed indexing and many other methods that allow the user to deal with these objects as if they were regular matrices. In addition we have developed methods that can take `rDMatrix` or `cDMatrix` as input to compute genomic relationship matrices, etc.
 
-The classes `cDMatrix` and `rDMatrix` were designed to hold genotype data, the class `genData` contains three slots `@geno`, `@pheno` and `@map`, and can be used to hold GWAS data.
+The classes `cDMatrix` and `rDMatrix` were designed to hold genotype data. The class `genData` contains three slots `@geno`, `@pheno` and `@map`, and can be used to hold GWAS data.
 
 ![Conceptual Diagram](https://docs.google.com/drawings/d/1-JdpeGIxLbbyt5DDtBhJmWtSRCJEsk08sXXS-I89jbs/pub?w=739&h=559)
 
@@ -20,8 +20,7 @@ The classes `cDMatrix` and `rDMatrix` were designed to hold genotype data, the c
 - `genData`: a structure to hold genotype and phenotype data. Objects of this class contain three slots: `@geno` (`rDMatrix` or `cDMatrix`), `@pheno` (data.frame), and `@map` (data.frame).
 
 #### Methods Implemented for `rDMatrix` and `cDMatrix`
-- `x[,]` Indexing
-- `x[,]<-` Replacement
+- `x[,]` Subsetting
 - `dim(x)`, `nrow(x)`, `ncol(x) `  
 - `rownames(x)`, `colnames(x)`
 - `colSums(x)`, `colMeans(x)`, `rowSums(x)`, `rowMeans(x)`
@@ -38,7 +37,7 @@ The classes `cDMatrix` and `rDMatrix` were designed to hold genotype data, the c
 ### Introduction
 
 #### Prerequisites
-1. Install R and library ff (required)
+1. Install R and `ff` package (required)
 2. Download the code: https://raw.githubusercontent.com/gdlc/dMatrix/master/source/dMatrix.r
 3. Download example data: https://github.com/gdlc/dMatrix/raw/master/data/mice.ped.gz
 4. Source the code from the same directory: `source('dMatrix.r')`
@@ -77,25 +76,26 @@ dim(genData@map)
 
 #### Exploring operators
 ```R
-# Indexing
- genData@geno[1,]
- genData@geno[,1]
- genData@geno[1:10,]
- genData@geno[,1:10]
- genData@geno[1,1]
- genData@geno[1,1] <- NA
+# Subsetting
+genData@geno[1,]
+genData@geno[,1]
+genData@geno[1:10,]
+genData@geno[,1:10]
+genData@geno[1,1]
+
 # Assessing features of the objects
- dim(genData@geno)
- nrow(genData@geno)
- ncol(genData@geno)
- rownames(genData@geno)
- colnames(genData@geno)
- dimnames(genData@geno)
+dim(genData@geno)
+nrow(genData@geno)
+ncol(genData@geno)
+rownames(genData@geno)
+colnames(genData@geno)
+dimnames(genData@geno)
+
 # Summaries
- rowSums(genData@geno)
- colSums(genData@geno)
- rowMeans(genData@geno)
- colMeans(genData@geno)
+rowSums(genData@geno)
+colSums(genData@geno)
+rowMeans(genData@geno)
+colMeans(genData@geno)
 ```
 
 #### Running GWASes with different regression methods
@@ -111,23 +111,23 @@ fmGLM <- GWAS(formula=GENDER01~Obesity.BMI, data=genData, method='glm',
 # lmer
 library(lme4)
 fmLMER <- GWAS(formula=Obesity.BMI~GENDER+Litter+(1|cage), 
-               data=genData, method='lmer',plot=TRUE)
+               data=genData, method='lmer', plot=TRUE)
 ```
 
 #### Adding columns to phenotype data
 ```R
- newPheno <- data.frame(SUBJECT.NAME=genData@pheno$SUBJECT.NAME,
+newPheno <- data.frame(SUBJECT.NAME=genData@pheno$SUBJECT.NAME,
                        NEWCOLUMN=1:nrow(genData@pheno))
- genData@pheno <- merge(genData@pheno, newPheno, by='SUBJECT.NAME', sort=FALSE)
+genData@pheno <- merge(genData@pheno, newPheno, by='SUBJECT.NAME', sort=FALSE)
 ```
 
 #### Generating the G Matrix
 ```R
- G <- getG(genData@geno)
+G <- getG(genData@geno)
 ```
 
 #### Reading the `ff` objects in [Julia](http://julialang.org/) using `mmap_array`
 ```julia
- fileIn = open("geno_1.bin", "r")
- X = mmap_array(Int8, (5, 10), fileIn)
+fileIn = open("geno_1.bin", "r")
+X = mmap_array(Int8, (5, 10), fileIn)
 ```
