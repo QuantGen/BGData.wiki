@@ -101,12 +101,12 @@ dim(genData@map)
 #### Running GWASes with different regression methods
 ```R
 # lm (set plot=TRUE to get a Manhattan plot of the p values)
-fmLM <- GWAS(formula=Obesity.BMI~GENDER+Litter, data=genData, method='lm',plot=TRUE)
+fmLM <- GWAS(formula=Obesity.BMI~GENDER+Litter, data=genData, method='lm')
 
 # glm (set plot=TRUE to get a Manhattan plot of the p values)
 genData@pheno$GENDER01 <- ifelse(genData@pheno[,'GENDER'] == 'M', 1, 0)
 fmGLM <- GWAS(formula=GENDER01~Obesity.BMI, data=genData, method='glm',
-              family='binomial',plot=TRUE)
+              family='binomial')
 
 # lmer
 library(lme4)
