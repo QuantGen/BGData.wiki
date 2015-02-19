@@ -98,6 +98,9 @@ rowMeans(genData@geno)
 colMeans(genData@geno)
 ```
 
+# Apply
+ countNAs<-apply(X=genData@geno,MARGIN=2,FUN=function(x) sum(is.na(x)) ,chunkSize=100)
+
 #### Running GWASes with different regression methods
 ```R
 # lm (set plot=TRUE to get a Manhattan plot of the p values)
