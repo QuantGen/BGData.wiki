@@ -96,10 +96,12 @@ rowSums(genData@geno)
 colSums(genData@geno)
 rowMeans(genData@geno)
 colMeans(genData@geno)
+
+# apply
+ countNAs<-apply(X=genData@geno,MARGIN=2,FUN=function(x) sum(is.na(x)) ,chunkSize=100)
+
 ```
 
-# Apply
- countNAs<-apply(X=genData@geno,MARGIN=2,FUN=function(x) sum(is.na(x)) ,chunkSize=100)
 
 #### Running GWASes with different regression methods
 ```R
