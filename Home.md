@@ -38,10 +38,10 @@ The classes `cDMatrix` and `rDMatrix` were designed to hold genotype data, the c
 ### Introduction
 
 #### Prerequisites
-
-1. Download the code: https://raw.githubusercontent.com/gdlc/dMatrix/master/source/dMatrix.r
-2. Download example data: https://github.com/gdlc/dMatrix/raw/master/data/mice.ped.gz
-3. Source the code from the same directory: `source('dMatrix.r')`
+1. Install R and library ff (required)
+2. Download the code: https://raw.githubusercontent.com/gdlc/dMatrix/master/source/dMatrix.r
+3. Download example data: https://github.com/gdlc/dMatrix/raw/master/data/mice.ped.gz
+4. Source the code from the same directory: `source('dMatrix.r')`
 
 The example data was generated from the `mice` dataset of the `BGLR` package. It is not strictly a PED file: there are more than six initial columns and the order of the columns is not according to the specification, but the dMatrix package is flexible enough to read it thanks to the `nColSkip` and `idCol` parameters.
 
@@ -56,6 +56,7 @@ write.table(cbind(mice.pheno, mice.X), 'mice.ped', quote=FALSE,
 
 #### Converting an ASCII file (e.g. PED format) to `genData`
 ```R
+library(ff)
 genData <- setGenData(fileIn='data/mice.ped.gz', header=T, n=1814,
                       dataType='integer', nColSkip=17, idCol=1)
 head(genData@pheno)
