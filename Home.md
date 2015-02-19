@@ -77,54 +77,57 @@ dim(genData@map)
 
 #### Exploring operators
 ```R
-genData@geno[1,]
-genData@geno[,1]
-genData@geno[1:10,]
-genData@geno[,1:10]
-genData@geno[1,1]
-genData@geno[1,1] <- NA
-dim(genData@geno)
-nrow(genData@geno)
-ncol(genData@geno)
-rownames(genData@geno)
-colnames(genData@geno)
-dimnames(genData@geno)
-rowSums(genData@geno)
-colSums(genData@geno)
-rowMeans(genData@geno)
-colMeans(genData@geno)
+# Indexing
+ genData@geno[1,]
+ genData@geno[,1]
+ genData@geno[1:10,]
+ genData@geno[,1:10]
+ genData@geno[1,1]
+ genData@geno[1,1] <- NA
+# Assessing features of the objects
+ dim(genData@geno)
+ nrow(genData@geno)
+ ncol(genData@geno)
+ rownames(genData@geno)
+ colnames(genData@geno)
+ dimnames(genData@geno)
+# Summaries
+ rowSums(genData@geno)
+ colSums(genData@geno)
+ rowMeans(genData@geno)
+ colMeans(genData@geno)
 ```
 
 #### Running GWASes with different regression methods
 ```R
 # lm (set plot=TRUE to get a Manhattan plot of the p values)
-fmLM <- GWAS(formula=Obesity.BMI~GENDER+Litter, data=genData, method='lm')
+fmLM <- GWAS(formula=Obesity.BMI~GENDER+Litter, data=genData, method='lm',plot=TRUE)
 
 # glm (set plot=TRUE to get a Manhattan plot of the p values)
 genData@pheno$GENDER01 <- ifelse(genData@pheno[,'GENDER'] == 'M', 1, 0)
 fmGLM <- GWAS(formula=GENDER01~Obesity.BMI, data=genData, method='glm',
-              family='binomial')
+              family='binomial',plot=TRUE)
 
 # lmer
 library(lme4)
 fmLMER <- GWAS(formula=Obesity.BMI~GENDER+Litter+(1|cage), 
-               data=genData, method='lmer')
+               data=genData, method='lmer',plot=TRUE)
 ```
 
 #### Adding columns to phenotype data
 ```R
-newPheno <- data.frame(SUBJECT.NAME=genData@pheno$SUBJECT.NAME,
+ newPheno <- data.frame(SUBJECT.NAME=genData@pheno$SUBJECT.NAME,
                        NEWCOLUMN=1:nrow(genData@pheno))
-genData@pheno <- merge(genData@pheno, newPheno, by='SUBJECT.NAME', sort=FALSE)
+ genData@pheno <- merge(genData@pheno, newPheno, by='SUBJECT.NAME', sort=FALSE)
 ```
 
 #### Generating the G Matrix
 ```R
-G <- getG(genData@geno)
+ G <- getG(genData@geno)
 ```
 
 #### Reading the `ff` objects in [Julia](http://julialang.org/) using `mmap_array`
 ```julia
-fileIn = open("geno_1.bin", "r")
-X = mmap_array(Int8, (5, 10), fileIn)
+ fileIn = open("geno_1.bin", "r")
+ X = mmap_array(Int8, (5, 10), fileIn)
 ```
