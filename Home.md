@@ -98,7 +98,7 @@ rowMeans(genData@geno)
 colMeans(genData@geno)
 
 # apply
- countNAs<-apply(X=genData@geno,MARGIN=2,FUN=function(x) sum(is.na(x)) ,chunkSize=100)
+ countNAs<-apply(X=genData@geno,MARGIN=2,FUN=function(x) sum(is.na(x)))
 
 ```
 
