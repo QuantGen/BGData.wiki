@@ -56,7 +56,6 @@ write.table(cbind(mice.pheno, mice.X), 'mice.ped', quote=FALSE,
 
 #### Converting an ASCII file (e.g. PED format) to `genData`
 ```R
-library(ff)
 genData <- setGenData(fileIn='data/mice.ped.gz', header=T, n=1814,
                       dataType='integer', nColSkip=17, idCol=1)
 head(genData@pheno)
