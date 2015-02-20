@@ -83,7 +83,7 @@ genData@geno[1:10,]
 genData@geno[,1:10]
 genData@geno[1,1]
 
-# Assessing features of the objects
+# Other generic
 dim(genData@geno)
 nrow(genData@geno)
 ncol(genData@geno)
