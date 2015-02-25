@@ -134,6 +134,23 @@ genData@pheno <- merge(genData@pheno, newPheno, by='SUBJECT.NAME', sort=FALSE)
 G <- getG(genData@geno)
 ```
 
+## Toy-example: genData can also be used with all genotypes in RAM (using matrix for that)
+```R
+ n<-50; p<-100
+ X<-matrix(nrow=n,ncol=p,sample(0:2,size=n*p,replace=T))
+ colnames(X)<-paste0('mrk_',1:p)
+ rownames(X)<-paste0('id_',1:n)
+ Y<-data.frame(id=rownames(X),age=rnorm(n),y=rnorm(n))
+ MAP<-data.frame(mrk_id=colnames(X))
+ ## Creating a genData object from objects in RAM
+  DATA<-new('genData',geno=X,pheno=Y,map=data.frame(mrk=colnames(X)))
+
+ ## Computing a genomic relationship matrix
+  G<-getG(DATA@geno)
+ ## Single-marker regression
+  SMR<-GWAS(y~age,data=DATA,method='lm',plot=T)
+```
+
 #### Reading the `ff` objects in [Julia](http://julialang.org/) using `mmap_array`
 ```julia
 fileIn = open("geno_1.bin", "r")
