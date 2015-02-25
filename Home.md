@@ -17,13 +17,16 @@ The classes `cDMatrix` and `rDMatrix` were designed to hold genotype data. The c
 ### Classes & Methods
 - `rDMatrix`: row-distributed matrix (collection of `ff` objects)
 - `cDMatrix`: column-distributed matrix (collection of `ff` objects)
-- `genData`: a structure to hold genotype and phenotype data. Objects of this class contain three slots: `@geno` (`rDMatrix` or `cDMatrix`), `@pheno` (data.frame), and `@map` (data.frame).
+- `dMatrix` : distributed matrix (a class-union of `rDMatrix`  and `cDMatrix`)
+- `genData`: a structure to hold genotype and phenotype data. Objects of this class contain three slots: `@geno` (`rDMatrix`, `cDMatrix`, `ff` or `matrix`), `@pheno` (data.frame), and `@map` (data.frame).
 
 #### Methods Implemented for `rDMatrix` and `cDMatrix`
-- `x[,]` Subsetting
+- `<-x[,]` and `x[,]<-` for subsetting and replacement, respectively, 
 - `dim(x)`, `nrow(x)`, `ncol(x) `  
-- `rownames(x)`, `colnames(x)`
+- `rownames(x)`, `colnames(x)`, `dimnames(x)`
 - `colSums(x)`, `colMeans(x)`, `rowSums(x)`, `rowMeans(x)`
+- `summary(x)`
+- `apply(x)` with the same parameters and similar behavior than the generic function apply()
 - `chunks(x)` returns information about how the `rDMatrix` or `cDMatrix` is split into chunks (each chunk is an `ff` object)
 - `colindexes(x, columns)` returns the global (in the `cDMatrix` object) and local (in each of the `ff` objects that constitute the chunks of the `cDMatrix`) indexes for a set of columns
 - `rowindexes(x, columns)` returns the global (in the `rDMatrix` object) and local (in each of the `ff` objects that constitute the chunks of the `rDMatrix`) indexes for a set of rows
