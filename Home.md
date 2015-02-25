@@ -134,7 +134,7 @@ genData@pheno <- merge(genData@pheno, newPheno, by='SUBJECT.NAME', sort=FALSE)
 G <- getG(genData@geno)
 ```
 
-## genData can be used with genotypes in RAM (e.g., using matrix)
+### genData can be used with genotypes in RAM (e.g., using matrix)
 ```R
  n<-50; p<-100
  X<-matrix(nrow=n,ncol=p,sample(0:2,size=n*p,replace=T))
