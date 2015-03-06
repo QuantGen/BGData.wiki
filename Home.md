@@ -47,7 +47,7 @@ The classes `cDMatrix` and `rDMatrix` were designed to hold genotype data. The c
 6. Load `dMatrix` package: `library(dMatrix)`
 7. Download example data: https://github.com/gdlc/dMatrix/raw/master/data/mice.ped.gz
 
-The example data was generated from the `mice` dataset of the `BGLR` package. It is not strictly a PED file: there are more than six initial columns and the order of the columns is not according to the specification, but the dMatrix package is flexible enough to read it thanks to the `nColSkip` and `idCol` parameters.
+The example data was generated from the `mice` dataset of the `BGLR` package and serves as an example on how to create a `genData` object from an ASCII file. It is not strictly a [PED file](http://pngu.mgh.harvard.edu/~purcell/plink/data.shtml#ped): there are more than six initial columns and the order of the columns is not according to the specification, but the dMatrix package is flexible enough to read it thanks to the `nColSkip` and `idCol` parameters.
 
 We have uploaded it for convenience, but you can also generate it in the following way:
 
