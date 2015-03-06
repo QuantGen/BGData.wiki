@@ -47,9 +47,7 @@ The classes `cDMatrix` and `rDMatrix` were designed to hold genotype data. The c
 6. Load `dMatrix` package: `library(dMatrix)`
 7. Download example data: https://github.com/gdlc/dMatrix/raw/master/data/mice.ped.gz
 
-The example data was generated from the `mice` dataset of the `BGLR` package and serves as an example on how to create a `genData` object from an ASCII file. It is not strictly a [PED file](http://pngu.mgh.harvard.edu/~purcell/plink/data.shtml#ped): there are more than six initial columns and the order of the columns is not according to the specification, but the dMatrix package is flexible enough to read it thanks to the `nColSkip` and `idCol` parameters.
-
-We have uploaded it for convenience, but you can also generate it in the following way:
+The example data was generated from the `mice` dataset of the `BGLR` package and serves as an example on how to create a `genData` object from an ASCII file. We have uploaded it for convenience, but you can also generate it in the following way:
 
 ```R
 library(BGLR)
@@ -58,9 +56,11 @@ write.table(cbind(mice.pheno, mice.X), 'mice.ped', quote=FALSE,
             row.names=FALSE)
 ```
 
-### Converting an ASCII file (e.g. PED format) to `genData`
+### Converting an ASCII file (e.g. in PED format) to `genData`
+The `mice` dataset is not a [PED file](http://pngu.mgh.harvard.edu/~purcell/plink/data.shtml#ped) per se: there are more than six initial columns and the order of the columns is not according to the specification, but the dMatrix package is flexible enough to read it thanks to the `nColSkip` and `idCol` parameters.
+
 ```R
-genData <- setGenData(fileIn='data/mice.ped.gz', header=T, n=1814,
+genData <- setGenData(fileIn='data/mice.ped.gz', header=TRUE,
                       dataType='integer', nColSkip=17, idCol=1)
 head(genData@pheno)
 dim(genData@geno)
