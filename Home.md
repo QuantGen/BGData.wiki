@@ -1,6 +1,6 @@
-## Memory Mapped Matrices and Data-Structures for Genomic Data for the R-Environment
+# Memory Mapped Matrices and Data-Structures for Genomic Data for the R-Environment
 
-### Description
+## Description
 Genetic data can be very large and often holding data in RAM is not feasible. In a [Memory Mapped File](http://en.wikipedia.org/wiki/Memory-mapped_file) the actual data is stored on the HD. The [ff package for R](http://cran.r-project.org/web/packages/ff/index.html) implements memory mapped arrays and provides a very fast implementation of indexing operations, which allows accessing cells of the array almost at the same speed as accessing those cells in a regular matrix object (held in RAM).
 
 However, with `ff` the array size is limited by the largest integer supported by the system; with genomic data we often exceed this. Therefore we are developing new classes (`rDMatrix` and `cDMatrix`) which are essentially collections of `ff` objects. In these classes we distribute a matrix either by rows (`rDMatrix`) or columns (`cDMatrix`) into multiple `ff` objects. We have developed indexing and many other methods that allow the user to deal with these objects as if they were regular matrices. In addition we have developed methods that can take `rDMatrix` or `cDMatrix` as input to compute genomic relationship matrices, etc.
@@ -9,18 +9,18 @@ The classes `cDMatrix` and `rDMatrix` were designed to hold genotype data. The c
 
 ![Conceptual Diagram](https://docs.google.com/drawings/d/1-JdpeGIxLbbyt5DDtBhJmWtSRCJEsk08sXXS-I89jbs/pub?w=739&h=559)
 
-### Developers
+## Developers
 - Gustavo de los Campos (gdeloscampos@gmail.com)
 - Alexander Grüneberg (alexander.grueneberg@googlemail.com)
 - Paulino Perez (perpdgo@gmail.com)
 
-### Classes & Methods
+## Classes & Methods
 - `rDMatrix`: row-distributed matrix (collection of `ff` objects)
 - `cDMatrix`: column-distributed matrix (collection of `ff` objects)
 - `dMatrix` : distributed matrix (a class-union of `rDMatrix`  and `cDMatrix`)
 - `genData`: a structure to hold genotype and phenotype data. Objects of this class contain three slots: `@geno` (`rDMatrix`, `cDMatrix`, `ff` or `matrix`), `@pheno` (data.frame), and `@map` (data.frame).
 
-#### Methods Implemented for `rDMatrix` and `cDMatrix`
+### Methods Implemented for `rDMatrix` and `cDMatrix`
 - `<-x[,]` and `x[,]<-` for subsetting and replacement, respectively, 
 - `dim(x)`, `nrow(x)`, `ncol(x) `  
 - `rownames(x)`, `colnames(x)`, `dimnames(x)`
@@ -32,14 +32,14 @@ The classes `cDMatrix` and `rDMatrix` were designed to hold genotype data. The c
 - `rowindexes(x, columns)` returns the global (in the `rDMatrix` object) and local (in each of the `ff` objects that constitute the chunks of the `rDMatrix`) indexes for a set of rows
 - `getG(x, ...)` computes a genomic relationship matrix (XX') with options for centering and scaling
 
-#### Methods Implemented for `genData`
+### Methods Implemented for `genData`
 - `setGenData()` can be used to create a `genData` (including the `rDMatrix` or `cDMatrix`) from an ASCII file containing the phenotypes and genotypes (individuals in rows, phenotypes in the first few columns, markers in the remaining columns, e.g. the raw format in [plink](http://pngu.mgh.harvard.edu/~purcell/plink/dataman.shtml))
 - `GWAS` uses a `genData` object to conduct single marker association tests using regression methods such as `lm()`, `glm()` or `lmer()`
 
 
-### Introduction
+## Introduction
 
-#### Prerequisites
+### Prerequisites
 1. Install [R](http://cran.r-project.org/)
 2. Install `devtools` package: `install.packages('devtools')`
 3. Load `devtools` package: `library(devtools)`
@@ -58,7 +58,7 @@ write.table(cbind(mice.pheno, mice.X), 'mice.ped', quote=FALSE,
             row.names=FALSE)
 ```
 
-#### Converting an ASCII file (e.g. PED format) to `genData`
+### Converting an ASCII file (e.g. PED format) to `genData`
 ```R
 genData <- setGenData(fileIn='data/mice.ped.gz', header=T, n=1814,
                       dataType='integer', nColSkip=17, idCol=1)
@@ -67,7 +67,7 @@ dim(genData@geno)
 dim(genData@map)
 ```
 
-#### Reloading `genData` from the filesystem
+### Reloading `genData` from the filesystem
 ```R
 rm(genData)
 # Note: The working directory must be the one where the binary files 
@@ -79,7 +79,7 @@ dim(genData@geno)
 dim(genData@map)
 ```
 
-#### Exploring operators
+### Exploring operators
 ```R
 # Subsetting
 genData@geno[1,]
@@ -108,7 +108,7 @@ countNAs <- apply(X=genData@geno, MARGIN=2, FUN=function(x) sum(is.na(x)))
 ```
 
 
-#### Running GWASes with different regression methods
+### Running GWASes with different regression methods
 ```R
 # lm (set plot=TRUE to get a Manhattan plot of the p values)
 fmLM <- GWAS(formula=Obesity.BMI~GENDER+Litter, data=genData, method='lm')
@@ -124,14 +124,14 @@ fmLMER <- GWAS(formula=Obesity.BMI~GENDER+Litter+(1|cage),
                data=genData, method='lmer', plot=TRUE)
 ```
 
-#### Adding columns to phenotype data
+### Adding columns to phenotype data
 ```R
 newPheno <- data.frame(SUBJECT.NAME=genData@pheno$SUBJECT.NAME,
                        NEWCOLUMN=1:nrow(genData@pheno))
 genData@pheno <- merge(genData@pheno, newPheno, by='SUBJECT.NAME', sort=FALSE)
 ```
 
-#### Generating the G Matrix
+### Generating the G Matrix
 ```R
 G <- getG(genData@geno)
 ```
@@ -155,7 +155,7 @@ G <- getG(genData@geno)
 SMR <- GWAS(y~age, data=genData, method='lm', plot=TRUE)
 ```
 
-#### Reading the `ff` objects in [Julia](http://julialang.org/) using `mmap_array`
+### Reading the `ff` objects in [Julia](http://julialang.org/) using `mmap_array`
 ```julia
 fileIn = open("geno_1.bin", "r")
 X = mmap_array(Int8, (5, 10), fileIn)
