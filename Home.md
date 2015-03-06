@@ -103,7 +103,7 @@ rowMeans(genData@geno)
 colMeans(genData@geno)
 
 # apply
- countNAs<-apply(X=genData@geno,MARGIN=2,FUN=function(x) sum(is.na(x)))
+countNAs <- apply(X=genData@geno, MARGIN=2, FUN=function(x) sum(is.na(x)))
 
 ```
 
@@ -138,19 +138,21 @@ G <- getG(genData@geno)
 
 ### genData can be used with genotypes in RAM (e.g., using matrix)
 ```R
- n<-50; p<-100
- X<-matrix(nrow=n,ncol=p,sample(0:2,size=n*p,replace=T))
- colnames(X)<-paste0('mrk_',1:p)
- rownames(X)<-paste0('id_',1:n)
- Y<-data.frame(id=rownames(X),age=rnorm(n),y=rnorm(n))
- MAP<-data.frame(mrk_id=colnames(X))
- ## Creating a genData object from objects in RAM
-  DATA<-new('genData',geno=X,pheno=Y,map=data.frame(mrk=colnames(X)))
+n <- 50
+p <- 100
+X <- matrix(nrow=n, ncol=p, sample(0:2, size=n*p, replace=TRUE))
+colnames(X) <- paste0('mrk_', 1:p)
+rownames(X) <- paste0('id_', 1:n)
+Y <- data.frame(id=rownames(X), age=rnorm(n), y=rnorm(n))
+MAP <- data.frame(mrk_id=colnames(X))
+# Creating a genData object from objects in RAM
+genData <- new('genData', geno=X, pheno=Y, map=data.frame(mrk=colnames(X)))
 
- ## Computing a genomic relationship matrix
-  G<-getG(DATA@geno)
- ## Single-marker regression
-  SMR<-GWAS(y~age,data=DATA,method='lm',plot=T)
+# Computing a genomic relationship matrix
+G <- getG(genData@geno)
+
+# Single-marker regression
+SMR <- GWAS(y~age, data=genData, method='lm', plot=TRUE)
 ```
 
 #### Reading the `ff` objects in [Julia](http://julialang.org/) using `mmap_array`
