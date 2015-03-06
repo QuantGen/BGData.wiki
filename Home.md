@@ -40,10 +40,12 @@ The classes `cDMatrix` and `rDMatrix` were designed to hold genotype data. The c
 ### Introduction
 
 #### Prerequisites
-1. Install R and `ff` package (required)
-2. Download the code: https://raw.githubusercontent.com/gdlc/dMatrix/master/source/dMatrix.r
-3. Download example data: https://github.com/gdlc/dMatrix/raw/master/data/mice.ped.gz
-4. Source the code from the same directory: `source('dMatrix.r')`
+1. Install [R](http://cran.r-project.org/)
+2. Install `devtools` package: `install.packages('devtools')`
+3. Load `devtools` package: `library(devtools)`
+5. Install `dMatrix` package from GitHub: `install_github('gdlc/dMatrix')`
+6. Load `dMatrix` package: `library(dMatrix)`
+7. Download example data: https://github.com/gdlc/dMatrix/raw/master/data/mice.ped.gz
 
 The example data was generated from the `mice` dataset of the `BGLR` package. It is not strictly a PED file: there are more than six initial columns and the order of the columns is not according to the specification, but the dMatrix package is flexible enough to read it thanks to the `nColSkip` and `idCol` parameters.
 
