@@ -33,7 +33,7 @@ The classes `cDMatrix` and `rDMatrix` were designed to hold genotype data. The c
 - `getG(x, ...)` computes a genomic relationship matrix (XX') with options for centering and scaling
 
 ### Methods Implemented for `genData`
-- `setGenData()` can be used to create a `genData` (including the `rDMatrix` or `cDMatrix`) from an ASCII file containing the phenotypes and genotypes (individuals in rows, phenotypes in the first few columns, markers in the remaining columns, e.g. the raw format in [plink](http://pngu.mgh.harvard.edu/~purcell/plink/dataman.shtml))
+- `setGenData()` can be used to create a `genData` (including the `rDMatrix` or `cDMatrix`) from a plaintext file containing the phenotypes and genotypes (individuals in rows, phenotypes in the first few columns, markers in the remaining columns, e.g. the raw format in [plink](http://pngu.mgh.harvard.edu/~purcell/plink/dataman.shtml))
 - `GWAS` uses a `genData` object to conduct single marker association tests using regression methods such as `lm()`, `glm()` or `lmer()`
 
 
@@ -47,7 +47,7 @@ The classes `cDMatrix` and `rDMatrix` were designed to hold genotype data. The c
 6. Load `dMatrix` package: `library(dMatrix)`
 7. Download example data: https://github.com/gdlc/dMatrix/raw/master/data/mice.ped.gz
 
-The example data was generated from the `mice` dataset of the `BGLR` package and serves as an example on how to create a `genData` object from an ASCII file. We have uploaded it for convenience, but you can also generate it in the following way:
+The example data was generated from the `mice` dataset of the `BGLR` package and serves as an example on how to create a `genData` object from a plaintext file. We have uploaded it for convenience, but you can also generate it in the following way:
 
 ```R
 library(BGLR)
@@ -56,7 +56,7 @@ write.table(cbind(mice.pheno, mice.X), 'mice.ped', quote=FALSE,
             row.names=FALSE)
 ```
 
-### Converting an ASCII file (e.g. in PED format) to `genData`
+### Converting a plaintext file (e.g. in PED format) to `genData`
 The `mice` dataset is not a [PED file](http://pngu.mgh.harvard.edu/~purcell/plink/data.shtml#ped) per se: there are more than six initial columns and the order of the columns is not according to the specification, but the dMatrix package is flexible enough to read it thanks to the `nColSkip` and `idCol` parameters.
 
 ```R
