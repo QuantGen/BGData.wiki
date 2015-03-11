@@ -48,7 +48,7 @@ dMatrix is not available on [CRAN](http://cran.r-project.org/) yet. However, it 
 4. Load `dMatrix` package: `library(dMatrix)`
 5. Download example data: https://github.com/gdlc/dMatrix/raw/master/data/mice.ped.gz
 
-The example data was generated from the `mice` dataset of the `BGLR` package and serves as an example on how to create a `genData` object from a plaintext file. We have uploaded it for convenience, but you can also generate it in the following way:
+The example data used in this introduction was generated from the `mice` dataset of the `BGLR` package and serves as an example on how to create a `genData` object from a plaintext file. We have uploaded it for convenience, but you can also generate it in the following way:
 
 ```R
 library(BGLR)
