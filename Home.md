@@ -18,10 +18,10 @@ The classes `cDMatrix` and `rDMatrix` were designed to hold genotype data. The c
 - `rDMatrix`: row-distributed matrix (collection of `ff` objects)
 - `cDMatrix`: column-distributed matrix (collection of `ff` objects)
 - `dMatrix` : distributed matrix (a class-union of `rDMatrix`  and `cDMatrix`)
-- `genData`: a structure to hold genotype and phenotype data. Objects of this class contain three slots: `@geno` (`rDMatrix`, `cDMatrix`, `ff` or `matrix`), `@pheno` (data.frame), and `@map` (data.frame).
+- `genData`: a structure to hold genotype and phenotype data. Objects of this class contain three slots: `@geno` (`rDMatrix`, `cDMatrix`, `ff_matrix` or `matrix`), `@pheno` (data.frame), and `@map` (data.frame).
 
 ### Methods Implemented for `rDMatrix` and `cDMatrix`
-- `<-x[,]` and `x[,]<-` for subsetting and replacement, respectively, 
+- `<-x[,]` and `x[,]<-` for subsetting and replacement, respectively
 - `dim(x)`, `nrow(x)`, `ncol(x) `  
 - `rownames(x)`, `colnames(x)`, `dimnames(x)`
 - `colSums(x)`, `colMeans(x)`, `rowSums(x)`, `rowMeans(x)`
