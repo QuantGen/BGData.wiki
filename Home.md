@@ -40,12 +40,13 @@ The classes `cDMatrix` and `rDMatrix` were designed to hold genotype data. The c
 ## Introduction
 
 ### Prerequisites
-1. Install [R](http://cran.r-project.org/)
-2. Install `devtools` package: `install.packages('devtools')`
-3. Load `devtools` package: `library(devtools)`
-5. Install `dMatrix` package from GitHub: `install_github('gdlc/dMatrix')`
-6. Load `dMatrix` package: `library(dMatrix)`
-7. Download example data: https://github.com/gdlc/dMatrix/raw/master/data/mice.ped.gz
+dMatrix is not available on [CRAN](http://cran.r-project.org/) yet. However, it can be installed directly from GitHub using the [devtools](https://github.com/hadley/devtools) package.
+
+1. Install `devtools` package: `install.packages('devtools')`
+2. Load `devtools` package: `library(devtools)`
+3. Install `dMatrix` package from GitHub: `install_github('gdlc/dMatrix')`
+4. Load `dMatrix` package: `library(dMatrix)`
+5. Download example data: https://github.com/gdlc/dMatrix/raw/master/data/mice.ped.gz
 
 The example data was generated from the `mice` dataset of the `BGLR` package and serves as an example on how to create a `genData` object from a plaintext file. We have uploaded it for convenience, but you can also generate it in the following way:
 
