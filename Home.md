@@ -1,10 +1,3 @@
-# Esto es una porqueria que usara juan para escribir codigo de python.
-
-```P
-  for i in range(1:100):
-      print(i)
-```
-
 # Memory Mapped Matrices and Data-Structures for Genomic Data for the R-Environment
 
 ## Description
