@@ -120,7 +120,6 @@ fmGLM <- GWAS(formula=GENDER01~Obesity.BMI, data=genData, method='glm',
               family='binomial')
 
 # lmer
-library(lme4)
 fmLMER <- GWAS(formula=Obesity.BMI~GENDER+Litter+(1|cage), 
                data=genData, method='lmer', plot=TRUE)
 ```
