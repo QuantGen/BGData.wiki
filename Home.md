@@ -122,6 +122,11 @@ fmGLM <- GWAS(formula=GENDER01~Obesity.BMI, data=BGData, method='glm',
 # lmer (set plot=TRUE to get a Manhattan plot of the p values)
 fmLMER <- GWAS(formula=Obesity.BMI~GENDER+Litter+(1|cage), 
                data=BGData, method='lmer')
+
+# SKAT (set plot=TRUE to get a Manhattan plot of the p values) 
+groups <- ceiling(1:ncol(genData@geno) / 5)
+fmSKAT <- GWAS(formula=Obesity.BMI~GENDER+Litter, 
+               data=genData, method='SKAT', groups=groups)
 ```
 
 ### Adding columns to phenotype data
