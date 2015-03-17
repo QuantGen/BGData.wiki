@@ -119,9 +119,9 @@ BGData@pheno$GENDER01 <- ifelse(BGData@pheno[,'GENDER'] == 'M', 1, 0)
 fmGLM <- GWAS(formula=GENDER01~Obesity.BMI, data=BGData, method='glm',
               family='binomial')
 
-# lmer
+# lmer (set plot=TRUE to get a Manhattan plot of the p values)
 fmLMER <- GWAS(formula=Obesity.BMI~GENDER+Litter+(1|cage), 
-               data=BGData, method='lmer', plot=TRUE)
+               data=BGData, method='lmer')
 ```
 
 ### Adding columns to phenotype data
