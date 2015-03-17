@@ -1,4 +1,4 @@
-# Memory Mapped Matrices and Data-Structures for Genomic Data for the R-Environment
+# Memory Mapped Matrices and Data-Structures for Genomic Data for R
 
 ## Description
 Genetic data can be very large and often holding data in RAM is not feasible. In a [Memory Mapped File](http://en.wikipedia.org/wiki/Memory-mapped_file) the actual data is stored on the HD. The [ff package for R](http://cran.r-project.org/web/packages/ff/index.html) implements memory mapped arrays and provides a very fast implementation of indexing operations, which allows accessing cells of the array almost at the same speed as accessing those cells in a regular matrix object (held in RAM).
