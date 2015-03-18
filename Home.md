@@ -7,7 +7,7 @@ However, with `ff` the array size is limited by the largest integer supported by
 
 The classes `cmmMatrix` and `rmmMatrix` were designed to hold genotype data. The class `BGData` contains three slots `@geno`, `@pheno` and `@map`, and can be used to hold GWAS data.
 
-![Conceptual Diagram](https://docs.google.com/drawings/d/1-JdpeGIxLbbyt5DDtBhJmWtSRCJEsk08sXXS-I89jbs/pub?w=739&h=559)
+![Conceptual Diagram](https://docs.google.com/drawings/d/1m2bV3-woWrO9F9_RXxw30FlzUORXzcnaIPJUlxc-MMk/pub?w=739&h=559)
 
 ## Developers
 - Gustavo de los Campos (gdeloscampos@gmail.com)
