@@ -151,7 +151,7 @@ rownames(X) <- paste0('id_', 1:n)
 Y <- data.frame(id=rownames(X), age=rnorm(n), y=rnorm(n))
 MAP <- data.frame(mrk_id=colnames(X))
 # Creating a BGData object from objects in RAM
-BGData <- new('BGData', geno=X, pheno=Y, map=data.frame(mrk=colnames(X)))
+BGData <- BGData(geno=X, pheno=Y, map=MAP)
 
 # Computing a genomic relationship matrix
 G <- getG(BGData@geno)
