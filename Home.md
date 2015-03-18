@@ -46,7 +46,7 @@ BGData is not available on [CRAN](http://cran.r-project.org/) yet. However, it c
 2. Load `devtools` package: `library(devtools)`
 3. Install `BGData` package from GitHub: `install_github('QuantGen/BGData')`
 4. Load `BGData` package: `library(BGData)`
-5. Download example data: https://github.com/QuantGen/BGData/raw/master/data/mice.ped.gz
+5. Download example data: https://github.com/QuantGen/BGData/raw/data/mice.ped.gz
 
 The example data used in this introduction was generated from the `mice` dataset of the `BGLR` package and serves as an example on how to create a `BGData` object from a plaintext file. We have uploaded it for convenience, but you can also generate it in the following way:
 
