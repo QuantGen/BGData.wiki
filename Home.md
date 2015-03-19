@@ -62,7 +62,7 @@ The `mice` dataset is not a [PED file](http://pngu.mgh.harvard.edu/~purcell/plin
 
 ```R
 BGData <- read.PED.BGData(fileIn='data/mice.ped.gz', header=TRUE,
-                          dataType='integer', nColSkip=17, idCol=1)
+                          dataType=integer(), nColSkip=17, idCol=1)
 head(BGData@pheno)
 dim(BGData@geno)
 dim(BGData@map)
