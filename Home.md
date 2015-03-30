@@ -116,8 +116,9 @@ colMeans(BGData@geno)
 countNAs <- apply(X=BGData@geno, MARGIN=2, FUN=function(x) sum(is.na(x)))
 ```
 
-
 ### Running GWASes with different regression methods
+A data structure for genomic data is useful when defining methods that act on both phenotype and genotype information. We have implemented a `GWAS` function that supports various regression methods and plotting. The formula takes phenotypes from `@pheno` and inserts one marker at a time.
+
 ```R
 # lm (set plot=TRUE to get a Manhattan plot of the p values)
 fmLM <- GWAS(formula=Obesity.BMI~GENDER+Litter, data=BGData, method='lm')
