@@ -139,6 +139,8 @@ fmSKAT <- GWAS(formula=Obesity.BMI~GENDER+Litter,
 ```
 
 ### Adding columns to phenotype data
+`@pheno` is stored as a regular data frame and can be modified. These changes will also be available in functions such as `GWAS`.
+
 ```R
 newPheno <- data.frame(SUBJECT.NAME=BGData@pheno$SUBJECT.NAME,
                        NEWCOLUMN=1:nrow(BGData@pheno))
@@ -159,6 +161,7 @@ colnames(X) <- paste0('mrk_', 1:p)
 rownames(X) <- paste0('id_', 1:n)
 Y <- data.frame(id=rownames(X), age=rnorm(n), y=rnorm(n))
 MAP <- data.frame(mrk_id=colnames(X))
+
 # Creating a BGData object from objects in RAM
 BGData <- BGData(geno=X, pheno=Y, map=MAP)
 
