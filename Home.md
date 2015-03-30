@@ -57,8 +57,8 @@ write.table(cbind(mice.pheno, mice.X), 'mice.ped', quote=FALSE,
             row.names=FALSE)
 ```
 
-### Converting a plaintext file (e.g. in PED format) to `BGData`
-The `mice` dataset is not a [PED file](http://pngu.mgh.harvard.edu/~purcell/plink/data.shtml#ped) per se: there are more than six initial columns and the order of the columns is not according to the specification, but the BGData package is flexible enough to read it thanks to the `nColSkip` and `idCol` parameters.
+### Converting a plaintext file (e.g. in PED format) to a `BGData` object
+A `BGData` object can be generated from any plaintext file that stores individuals in rows, phenotypes in the first couple of columns (including an identifier for each individual), and genotypes either coded as characters (`A`, `C`, `G`, `T`) or numbers (`1` for `A`, `2` for `C`, etc.) in the remaining columns. This structure is similar to a [PED file](http://pngu.mgh.harvard.edu/~purcell/plink/data.shtml#ped) that further restricts the structure of the phenotype section. The `mice` dataset that we will use as an example is only PED-like: there are more than six initial columns and the order of the columns is not according to the specification, but the BGData package is flexible enough to read it thanks to the `nColSkip` and `idCol` parameters.
 
 ```R
 BGData <- read.PED.BGData.mmMatrix(fileIn='data/mice.ped.gz', header=TRUE,
