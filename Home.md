@@ -68,7 +68,9 @@ dim(BGData@geno)
 dim(BGData@map)
 ```
 
-### Reloading `BGData` from the filesystem
+### Reloading a `BGData` object from the filesystem
+A `BGData` object is backed by an efficient binary representation of the original dataset on the filesystem. By default `read.PED.BGData.mmMatrix` stores this representation as files called `geno_*.bin` in the current working directory in a folder that starts with `BGData_` followed by the filename without extension. To reload a `BGData` object from the filesystem, load the accompanying `BGData.RData` file in that directory. There is one caveat, though: you have to change your current working directory to the one that contains the file for it to work.
+
 ```R
 rm(BGData)
 # Note: The working directory must be the one where the binary files 
