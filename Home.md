@@ -63,7 +63,7 @@ A `BGData` object can be generated from any plaintext file that stores individua
 A `BGData` object has three slots: `@pheno`, `@geno`, and `@map`. The phenotypes go into `@pheno`, the genotypes into `@geno`, and `@map` is filled with a placeholder that can be replaced later on.
 
 ```R
-BGData <- read.PED.BGData.mmMatrix(fileIn='data/mice.ped.gz', header=TRUE,
+BGData <- read.PED.BGData.mmMatrix(fileIn='mice.ped.gz', header=TRUE,
                                    dataType=integer(), nColSkip=17, idCol=1)
 head(BGData@pheno)
 dim(BGData@geno)
