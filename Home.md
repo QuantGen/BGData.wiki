@@ -33,7 +33,7 @@ The classes `cmmMatrix` and `rmmMatrix` were designed to hold genotype data. The
 - `getG(x, ...)` computes a genomic relationship matrix (XX') with options for centering and scaling
 
 ### Methods Implemented for `BGData`
-- `read.PED.BGData()` can be used to create a `BGData` (including the `rmmMatrix` or `cmmMatrix`) from a plaintext file containing the phenotypes and genotypes (individuals in rows, phenotypes in the first few columns, markers in the remaining columns, e.g. the raw format in [plink](http://pngu.mgh.harvard.edu/~purcell/plink/dataman.shtml))
+- Both `read.PED.BGData.mmMatrix` and `read.PED.BGData.matrix` create a `BGData` object from a plaintext file containing the phenotypes and genotypes (individuals in rows, phenotypes in the first few columns, markers in the remaining columns, e.g. the raw format in [PLINK](http://pngu.mgh.harvard.edu/~purcell/plink/dataman.shtml)). `read.PED.BGData.mmMatrix` stores genotype information in an `rmmMatrix` or `cmmMatrix` (dependending on the value of the `distributed.by` parameter) while `read.PED.BGData.matrix` uses a regular matrix.
 - `GWAS` uses a `BGData` object to conduct single marker association tests using regression methods such as `lm()`, `glm()` or `lmer()`
 
 
@@ -61,8 +61,8 @@ write.table(cbind(mice.pheno, mice.X), 'mice.ped', quote=FALSE,
 The `mice` dataset is not a [PED file](http://pngu.mgh.harvard.edu/~purcell/plink/data.shtml#ped) per se: there are more than six initial columns and the order of the columns is not according to the specification, but the BGData package is flexible enough to read it thanks to the `nColSkip` and `idCol` parameters.
 
 ```R
-BGData <- read.PED.BGData(fileIn='data/mice.ped.gz', header=TRUE,
-                          dataType=integer(), nColSkip=17, idCol=1)
+BGData <- read.PED.BGData.mmMatrix(fileIn='data/mice.ped.gz', header=TRUE,
+                                   dataType=integer(), nColSkip=17, idCol=1)
 head(BGData@pheno)
 dim(BGData@geno)
 dim(BGData@map)
