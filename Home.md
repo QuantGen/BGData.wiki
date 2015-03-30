@@ -60,6 +60,8 @@ write.table(cbind(mice.pheno, mice.X), 'mice.ped', quote=FALSE,
 ### Converting a plaintext file (e.g. in PED format) to a `BGData` object
 A `BGData` object can be generated from any plaintext file that stores individuals in rows, phenotypes in the first couple of columns (including an identifier for each individual), and genotypes either coded as characters (`A`, `C`, `G`, `T`) or numbers (`1` for `A`, `2` for `C`, etc.) in the remaining columns. This structure is similar to a [PED file](http://pngu.mgh.harvard.edu/~purcell/plink/data.shtml#ped) that further restricts the structure of the phenotype section. The `mice` dataset that we will use as an example is only PED-like: there are more than six initial columns and the order of the columns is not according to the specification, but the BGData package is flexible enough to read it thanks to the `nColSkip` and `idCol` parameters.
 
+A `BGData` object has three slots: `@pheno`, `@geno`, and `@map`. The phenotypes go into `@pheno`, the genotypes into `@geno`, and `@map` is filled with a placeholder that can be replaced later on.
+
 ```R
 BGData <- read.PED.BGData.mmMatrix(fileIn='data/mice.ped.gz', header=TRUE,
                                    dataType=integer(), nColSkip=17, idCol=1)
@@ -69,7 +71,7 @@ dim(BGData@map)
 ```
 
 ### Reloading a `BGData` object from the filesystem
-A `BGData` object is backed by an efficient binary representation of the original dataset on the filesystem. By default `read.PED.BGData.mmMatrix` stores this representation as files called `geno_*.bin` in the current working directory in a folder that starts with `BGData_` followed by the filename without extension. To reload a `BGData` object from the filesystem, load the accompanying `BGData.RData` file in that directory. There is one caveat, though: you have to change your current working directory to the one that contains the file for it to work.
+The genotypes in a `BGData` object are backed by an efficient binary representation of the original dataset on the filesystem, an `mmMatrix`. By default `read.PED.BGData.mmMatrix` stores this representation as files called `geno_*.bin` in the current working directory in a folder that starts with `BGData_` followed by the filename without extension. To reload a `BGData` object from the filesystem, load the accompanying `BGData.RData` file in that directory. There is one caveat, though: you have to change your current working directory to the one that contains the file for it to work.
 
 ```R
 rm(BGData)
@@ -83,6 +85,8 @@ dim(BGData@map)
 ```
 
 ### Exploring operators
+An `mmMatrix` object (the datatype of the contents of the `@geno` slot of a `BGData` object) behaves like any other matrix, even though its data is stored on the filesystem and is never read into memory in its entirety at a given time. This allows for convenient analysis of large datasets, with seamless integration into the rest of R's capabilities. Subsetting, replacement, and other functions have been implemented.
+
 ```R
 # Subsetting
 BGData@geno[1,]
@@ -90,6 +94,9 @@ BGData@geno[,1]
 BGData@geno[1:10,]
 BGData@geno[,1:10]
 BGData@geno[1,1]
+
+# Replacement
+BGData@geno[1,1] <- NA
 
 # Other generic
 dim(BGData@geno)
@@ -107,7 +114,6 @@ colMeans(BGData@geno)
 
 # apply
 countNAs <- apply(X=BGData@geno, MARGIN=2, FUN=function(x) sum(is.na(x)))
-
 ```
 
 
