@@ -23,7 +23,7 @@ The classes `cmmMatrix` and `rmmMatrix` were designed to hold genotype data. The
 - `BGData`: a structure to hold genotype and phenotype data. Objects of this class contain three slots: `@geno` (`rmmMatrix`, `cmmMatrix`, `ff_matrix` or `matrix`), `@pheno` (data.frame), and `@map` (data.frame).
 
 ### Methods Implemented for `rmmMatrix` and `cmmMatrix`
-- `<-x[,]` and `x[,]<-` for subsetting and replacement, respectively
+- `[` and `[<-` for subsetting and replacement, respectively
 - `dim(x)`, `nrow(x)`, `ncol(x) `  
 - `rownames(x)`, `colnames(x)`, `dimnames(x)`
 - `colSums(x)`, `colMeans(x)`, `rowSums(x)`, `rowMeans(x)`
