@@ -35,7 +35,7 @@ The classes `cmmMatrix` and `rmmMatrix` were designed to hold genotype data. The
 - `getG(x, ...)` computes a genomic relationship matrix (XX') with options for centering and scaling
 
 ### Methods Implemented for `BGData`
-- Both `read.PED.BGData.mmMatrix` and `read.PED.BGData.matrix` create a `BGData` object from a plaintext file containing the phenotypes and genotypes (individuals in rows, phenotypes in the first few columns, markers in the remaining columns, e.g. the raw format in [PLINK](http://pngu.mgh.harvard.edu/~purcell/plink/dataman.shtml)). `read.PED.BGData.mmMatrix` stores genotype information in an `rmmMatrix` or `cmmMatrix` (dependending on the value of the `distributed.by` parameter) while `read.PED.BGData.matrix` uses a regular matrix.
+- Both `readPED` and `readPED.matrix` create a `BGData` object from a plaintext file containing the phenotypes and genotypes (individuals in rows, phenotypes in the first few columns, markers in the remaining columns, e.g. the raw format in [PLINK](http://pngu.mgh.harvard.edu/~purcell/plink/dataman.shtml)). `readPED` stores genotype information in an `rmmMatrix` or `cmmMatrix` (dependending on the value of the `distributed.by` parameter) while `readPED.matrix` uses a regular matrix.
 - `GWAS` uses a `BGData` object to conduct single marker association tests using regression methods such as `lm()`, `glm()` or `lmer()`
 
 
@@ -65,15 +65,15 @@ A `BGData` object can be generated from any plaintext file that stores individua
 A `BGData` object has three slots: `@pheno`, `@geno`, and `@map`. The phenotypes go into `@pheno`, the genotypes into `@geno`, and `@map` is filled with a placeholder that can be replaced later on.
 
 ```R
-BGData <- read.PED.BGData.mmMatrix(fileIn='mice.ped.gz', header=TRUE,
-                                   dataType=integer(), nColSkip=17, idCol=1)
+BGData <- readPED(fileIn='mice.ped.gz', header=TRUE,
+                  dataType=integer(), nColSkip=17, idCol=1)
 head(BGData@pheno)
 dim(BGData@geno)
 dim(BGData@map)
 ```
 
 ### Reloading a `BGData` object from the filesystem
-The genotypes in a `BGData` object are backed by an efficient binary representation of the original dataset on the filesystem, an `mmMatrix`. By default `read.PED.BGData.mmMatrix` stores this representation as files called `geno_*.bin` in the current working directory in a folder that starts with `BGData_` followed by the filename without extension. To reload a `BGData` object from the filesystem, load the accompanying `BGData.RData` file in that directory. There is one caveat, though: you have to change your current working directory to the one that contains the file for it to work.
+The genotypes in a `BGData` object are backed by an efficient binary representation of the original dataset on the filesystem, an `mmMatrix`. By default `readPED` stores this representation as files called `geno_*.bin` in the current working directory in a folder that starts with `BGData_` followed by the filename without extension. To reload a `BGData` object from the filesystem, load the accompanying `BGData.RData` file in that directory. There is one caveat, though: you have to change your current working directory to the one that contains the file for it to work.
 
 ```R
 rm(BGData)
