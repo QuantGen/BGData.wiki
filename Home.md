@@ -33,6 +33,7 @@ The classes `cmmMatrix` and `rmmMatrix` were designed to hold genotype data. The
 - `colindexes(x, columns)` returns the global (in the `cmmMatrix` object) and local (in each of the `ff` objects that constitute the chunks of the `cmmMatrix`) indexes for a set of columns
 - `rowindexes(x, columns)` returns the global (in the `rmmMatrix` object) and local (in each of the `ff` objects that constitute the chunks of the `rmmMatrix`) indexes for a set of rows
 - `getG(x, ...)` computes a genomic relationship matrix (XX') with options for centering and scaling
+- `as.matrix(x)` converts an `mmMatrix` to a matrix (if small enough)
 
 ### Methods Implemented for `BGData`
 - Both `readPED` and `readPED.matrix` create a `BGData` object from a plaintext file containing the phenotypes and genotypes (individuals in rows, phenotypes in the first few columns, markers in the remaining columns, e.g. the raw format in [PLINK](http://pngu.mgh.harvard.edu/~purcell/plink/dataman.shtml)). `readPED` stores genotype information in an `rmmMatrix` or `cmmMatrix` (dependending on the value of the `distributed.by` parameter) while `readPED.matrix` uses a regular matrix.
