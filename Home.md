@@ -40,20 +40,23 @@ The classes `cmmMatrix` and `rmmMatrix` were designed to hold genotype data. The
 - `GWAS` uses a `BGData` object to conduct single marker association tests using regression methods such as `lm()`, `glm()` or `lmer()`
 
 
-## Introduction
+## Installation
 
-### Prerequisites
 BGData is not available on [CRAN](http://cran.r-project.org/) yet. However, it can be installed directly from GitHub using the [devtools](https://github.com/hadley/devtools) package.
 
 1. Install `devtools` package: `install.packages('devtools')`
 2. Load `devtools` package: `library(devtools)`
 3. Install `BGData` package from GitHub: `install_github('QuantGen/BGData')`
 4. Load `BGData` package: `library(BGData)`
-5. Download example data: https://github.com/QuantGen/BGData/raw/data/mice.ped.gz
 
 Alternatively, you can download the most recent version as a bundle for [Windows](https://github.com/QuantGen/BGData/archive/master.zip) or [Mac OS / Linux](https://github.com/QuantGen/BGData/archive/master.tar.gz).
 
-The example data used in this introduction was generated from the `mice` dataset of the `BGLR` package and serves as an example on how to create a `BGData` object from a plaintext file. We have uploaded it for convenience, but you can also generate it in the following way:
+
+## Introduction
+
+### Prerequisites
+
+The `BGData` package has to be installed to follow along. The example data used in this introduction was generated from the `mice` dataset of the `BGLR` package and serves as an example on how to create a `BGData` object from a plaintext file. We have uploaded it for convenience and it can be downloaded at https://github.com/QuantGen/BGData/raw/data/mice.ped.gz, but you can also generate it in the following way:
 
 ```R
 library(BGLR)
