@@ -1,8 +1,6 @@
 
 # Memory Mapped Matrices and Data-Structures for Genomic Data for R
 
-![equation](http://latex.codecogs.com/gif.latex?1%2Bsin%28mc%5E2%29%0D%0A)
-
 
 
 ## Description
